@@ -1,0 +1,69 @@
+{
+ "trigger": "",
+ "threshold": 0.35,
+ "leave out picture": [
+  "제거"
+ ],
+ "no name": [
+  "Unknown"
+ ],
+ "names": {},
+ "series": {},
+ "speech bubble": {
+  "seen": [],
+  "not there": []
+ },
+ "drop": [
+  "meme",
+  "template",
+  "virtual youtuber",
+  "dual persona",
+  "multiple persona",
+  "personality switch",
+  "costume switch",
+  "color connection",
+  "cosplay",
+  "crossover",
+  "parody",
+  "yuri",
+  "hetero",
+  "incest",
+  "twincest",
+  "poverty",
+  "too many hair ornaments",
+  "comic sans",
+  "style parody",
+  "araki hirohiko (style)",
+  "spot color",
+  "limited palette",
+  "sketch background",
+  "sketch",
+  "lineart",
+  "flat color",
+  "anime coloring",
+  "game screenshot background",
+  "screenshot background",
+  "fake screenshot",
+  "fake phone screenshot",
+  "hoyolab sticker redraw",
+  "artist name",
+  "artist self-reference",
+  "official art inset",
+  "request inset",
+  "character name",
+  "twitter username",
+  "signature",
+  "watermark",
+  "border",
+  "black border",
+  "white border",
+  "letterboxed",
+  "drawstring",
+  "virtual pet (toy)"
+ ],
+ "drop when it starts with": [
+  "alternate ",
+  "official alternate ",
+  "implied "
+ ]
+}

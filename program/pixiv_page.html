@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프레임 포지 픽시브 받기</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f7,#17191b);--card:light-dark(#fff,#202326);--line:light-dark(#d5d9dc,#3a3f43);
+--ink:light-dark(#1d2225,#e6e9eb);--sub:light-dark(#596268,#a0a9ae);--key:light-dark(#0b6b61,#5cc7b9);--keyink:light-dark(#fff,#0d1f1c);
+--bad:light-dark(#b3261e,#ff9a90)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 14px}
+button{cursor:pointer}button:hover{border-color:var(--key)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--key);outline-offset:1px}
+.main{background:var(--key);color:var(--keyink);border-color:var(--key);font-weight:700}
+.sub{color:var(--sub);font-size:13.5px}.bad{color:var(--bad)}.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+#error{background:var(--bad);color:light-dark(#fff,#2a0906);padding:8px 18px;white-space:pre-line}
+main{max-width:820px;margin:0 auto;padding:28px 20px 60px}h1{font-size:21px;margin:0 0 4px}h2{font-size:16.5px;margin:34px 0 8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-top:16px}
+.artist{border-top:1px solid var(--line);padding:12px 0}
+progress{width:100%;height:14px;accent-color:var(--key)}
+pre{max-height:200px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 ui-monospace,Consolas,"Malgun Gothic",monospace;border:1px solid var(--line);border-radius:6px;padding:10px;margin:8px 0 0}
+[data-tone=done]{color:var(--key)}
+input{min-width:0}#address{flex:2 1 280px}#name{flex:1 1 150px}#pasted{flex:1 1 260px}#folder{flex:1 1 220px}
+ol{margin:10px 0 0;padding-left:22px}li{margin:4px 0}details{margin-top:12px}summary{cursor:pointer}
+kbd{font:inherit;border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.artist .row:first-child strong{font-size:16px}.artist progress{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="error" role="alert" hidden></div>
+<main>
+  <h1>픽시브 그림 받기</h1>
+  <p class="sub">작가 주소를 넣으면 원본 크기로 받습니다. 움짤은 빼고, 이미 받은 그림은 건너뜁니다.</p>
+
+  <section id="setup" class="box" hidden>
+    <div class="row"><strong id="setupText" class="grow" role="status"></strong><button id="install" class="main" hidden>다시 설치</button></div>
+    <progress id="setupBar"></progress></section>
+
+  <section id="loginBox" class="box" hidden>
+    <div id="ask"><div class="row"><div class="grow"><strong>처음 한 번만 픽시브에 로그인해 주세요</strong>
+      <div class="sub">비밀번호는 픽시브 페이지에만 넣습니다. 로그인은 이 컴퓨터에만 저장됩니다.</div></div>
+      <button id="login" class="main">픽시브 로그인</button></div></div>
+    <div id="wait" hidden>
+      <div class="row"><strong id="waitText" class="grow" role="status"></strong><button id="reopen">로그인 페이지 다시 열기</button><button id="cancel">취소</button></div>
+      <ol id="steps">
+        <li>새로 열린 픽시브 페이지에서 로그인합니다. 이미 로그인돼 있으면 계정만 확인하고 누릅니다.</li>
+        <li>브라우저가 <b>FrameForge</b>(또는 Python)를 열겠냐고 물으면 <b>열기</b>를 누릅니다.</li>
+        <li>이 화면으로 돌아오면 끝입니다. 픽시브 쪽 창은 닫아도 됩니다.</li></ol>
+      <details id="byHand"><summary>열겠냐고 묻지 않거나 넘어가지 않을 때</summary>
+        <ol><li>"로그인 페이지 다시 열기"를 누르고, 새 페이지에서 로그인하기 전에 <kbd>F12</kbd>를 눌러 "네트워크" 탭을 엽니다.</li>
+          <li>로그인한 뒤 목록 맨 아래 <b>callback?state=</b> 줄을 우클릭해 URL을 복사합니다.</li>
+          <li>30초 안에 아래 칸에 붙여 넣습니다. 붙여 넣으면 바로 이어집니다.</li></ol>
+        <div class="row" style="margin-top:8px"><input id="pasted" placeholder="여기에 주소 붙여 넣기" aria-label="로그인 주소" autocomplete="off" spellcheck="false"></div></details>
+    </div>
+  </section>
+
+  <form id="add" class="box">
+    <div class="row"><input id="address" placeholder="https://www.pixiv.net/users/숫자" aria-label="작가 주소" autocomplete="off" spellcheck="false" required>
+      <input id="name" placeholder="폴더 이름 (작가 이름)" aria-label="폴더 이름" maxlength="60" autocomplete="off" spellcheck="false"></div>
+    <div class="row" style="margin-top:10px"><button class="main" value="all">전부 받기</button><button value="trial">5장만 받아 보기</button>
+      <span class="sub grow">여러 작가를 넣으면 차례대로 받습니다. 계정이 막히지 않게 한 장마다 2~4초씩 쉽니다.</span></div></form>
+
+  <section id="listBox" hidden><h2>작가 목록</h2><div id="list"></div></section>
+
+  <details class="sub"><summary>설정</summary>
+    <form id="move" class="row" style="margin-top:8px"><label for="folder">새 작가를 저장할 곳</label><input id="folder" spellcheck="false"><button>바꾸기</button></form>
+    <div class="row" style="margin-top:8px"><button id="update">받기 프로그램 새로 설치</button><button id="again">다시 로그인</button>
+      <span class="grow">잘 받다가 갑자기 오류가 계속 나면 새로 설치해 보세요. 픽시브 계정 설정에서 안 보이게 해 둔 그림은 받지 못합니다.</span></div></details>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const make = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e; };
+const number = n => Math.round(n).toLocaleString("ko");
+let state = null, drawn = "", moving = false;
+
+async function ask(path, body) {
+  let reply;
+  try {
+    reply = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  } catch { throw new Error("프로그램이 꺼져 있습니다. pixiv.bat을 다시 열어 주세요."); }
+  const data = await reply.json();
+  if (!reply.ok) throw new Error(data.error || "잘못된 응답입니다.");
+  return data;
+}
+function fail(problem) { $("error").textContent = problem.message; $("error").hidden = false; }
+const act = work => async event => { event?.preventDefault?.(); $("error").hidden = true; try { await work(event); await refresh(); } catch (p) { fail(p); } };
+
+function showSetup() {
+  $("setup").hidden = state.installed && !state.setting && !state.problem;
+  $("setupBar").hidden = !state.setting; $("install").hidden = state.setting;
+  $("setupText").textContent = state.setting ? "받기 프로그램(gallery-dl)을 설치하는 중입니다. 1분쯤 걸립니다." : state.problem || "받기 프로그램(gallery-dl)이 필요합니다.";
+  $("setupText").className = "grow" + (state.problem && !state.setting ? " bad" : "");
+  $("install").textContent = state.problem ? "다시 설치" : "설치";
+}
+function showLogin() {
+  const {login} = state, open = ["opening", "waiting", "checking"].includes(login.state);
+  $("loginBox").hidden = !state.installed || state.setting || (state.logged_in && !open && login.state !== "failed");
+  $("ask").hidden = open; $("wait").hidden = !open;
+  $("ask").querySelector("strong").textContent = login.state === "failed" ? login.error : "처음 한 번만 픽시브에 로그인해 주세요";
+  $("ask").querySelector("strong").className = login.state === "failed" ? "bad" : "";
+  $("waitText").textContent = {opening: "로그인 페이지를 여는 중입니다.", waiting: "픽시브에서 로그인하기를 기다리고 있습니다.", checking: "로그인을 확인하는 중입니다."}[login.state] || "";
+  $("reopen").disabled = login.state !== "waiting";
+  if (open && !login.by_itself) $("byHand").open = true;
+  $("steps").hidden = !login.by_itself;
+}
+function describe(a, job) {
+  if (job) {
+    if (job.asked) return ["멈추는 중입니다."];
+    const parts = [job.trial ? "시험으로 받는 중입니다." : "받는 중입니다.", `새로 받은 그림 ${number(job.new)}장`];
+    if (job.old) parts.push(`이미 있던 그림 ${number(job.old)}장`);
+    if (job.failed) parts.push(`실패 ${number(job.failed)}장`);
+    if (job.all && !job.trial) parts.push(`작품 ${number(Math.min(job.works, job.all))} / ${number(job.all)}`);
+    if (job.pause) parts.push(`픽시브가 쉬라고 해서 ${job.pause}까지 기다립니다`);
+    return [parts[0] + " " + parts.slice(1).join(", ")];
+  }
+  const have = `그림 ${number(a.count)}장`;
+  if (a.line) return [`${number(a.line)}번째로 기다리는 중입니다. ${have}`];
+  return {finished: [`다 받았습니다. ${have}`, "done"], tried: [`시험으로 받았습니다. ${have}. 폴더를 열어 확인하고, 괜찮으면 전부 받으세요.`],
+    partly: [`${have}을 받았습니다. ${a.note}`, "bad"], failed: [a.note + (a.count ? ` 지금 ${have}` : ""), "bad"],
+    stopped: [`멈췄습니다. ${have}. 다시 누르면 이어서 받습니다.`]}[a.state] || ["아직 받지 않았습니다."];
+}
+function showList() {
+  $("listBox").hidden = !state.artists.length;
+  const now = JSON.stringify([state.artists, state.job, state.logged_in]);
+  if (now === drawn) return;  // a redraw takes the focus away from a button
+  drawn = now;
+  const focus = document.activeElement?.dataset?.key;
+  $("list").replaceChildren(...state.artists.map(a => {
+    const job = state.job?.id === a.id ? state.job : null, busy = Boolean(job || a.line), [text, tone] = describe(a, job);
+    const button = (key, textContent, work, more = {}) => { const b = make("button", {textContent, onclick: act(work), ...more}); b.dataset.key = a.id + key; return b; };
+    const line = make("div", {className: "sub" + (tone === "bad" ? " bad" : ""), textContent: text}); line.dataset.tone = tone || "";
+    const box = make("div", {className: "artist"}, make("div", {className: "row"}, make("div", {className: "grow"}, make("strong", {textContent: a.name, title: a.folder}), line),
+      ...busy ? [button("stop", job ? "멈추기" : "줄에서 빼기", () => ask("/api/stop", {id: a.id}), {disabled: Boolean(job?.asked)})] : [
+        button("all", {finished: "새 그림 받기", tried: "전부 받기", new: "전부 받기"}[a.state] || "이어서 받기", () => ask("/api/start", {id: a.id, trial: false}), {disabled: !state.logged_in, className: a.state === "finished" ? "" : "main"}),
+        ...a.count ? [button("open", "폴더 열기", () => ask("/api/open", {id: a.id})),
+          button("tags", "태그 달러 가기", async () => { location.href = (await ask("/api/tags", {id: a.id})).address; }, {className: a.state === "finished" ? "main" : ""})] : [],
+        button("forget", "목록에서 빼기", () => ask("/api/forget", {id: a.id}), {title: "받은 그림은 폴더에 그대로 남습니다."})]));
+    if (job) { const bar = make("progress", {max: 1}); if (job.trial) bar.value = Math.min(1, (job.new + job.old) / 5); else if (job.all) bar.value = Math.min(1, job.works / job.all); box.append(bar); }
+    if (a.log?.length && a.state === "failed" && !busy) box.append(make("details", {}, make("summary", {className: "sub", textContent: "자세한 기록"}), make("pre", {textContent: a.log.join("\n")})));
+    return box;
+  }));
+  if (focus) document.querySelector(`[data-key="${focus}"]`)?.focus();
+}
+async function refresh() {
+  state = await ask("/api/state");
+  showSetup(); showLogin(); showList();
+  const ready = state.installed && !state.setting && state.logged_in;
+  $("add").hidden = !ready;
+  if (document.activeElement !== $("folder") && !moving) $("folder").value = state.folder;
+  $("update").disabled = state.setting; $("again").disabled = !state.installed || state.setting;
+}
+$("install").onclick = $("update").onclick = act(() => ask("/api/install", {}));
+$("login").onclick = $("again").onclick = $("reopen").onclick = act(() => ask("/api/login", {}));
+$("cancel").onclick = act(() => ask("/api/cancel", {}));
+$("pasted").oninput = act(async () => {
+  const text = $("pasted").value;
+  if (!text.trim()) return;
+  $("pasted").value = "";
+  await ask("/api/code", {text});
+});
+$("add").onsubmit = act(async event => {
+  const {id} = await ask("/api/add", {address: $("address").value, name: $("name").value});
+  $("address").value = $("name").value = "";
+  await ask("/api/start", {id, trial: event.submitter?.value === "trial"});
+});
+$("folder").oninput = () => { moving = true; };
+$("move").onsubmit = act(async () => { await ask("/api/move", {folder: $("folder").value}); moving = false; });
+async function poll() {
+  try { await refresh(); if ($("error").textContent.includes("꺼져")) { $("error").hidden = true; $("error").textContent = ""; } } catch (p) { fail(p); }
+  setTimeout(poll, 1000);
+}
+poll();
+</script>
+</body>
+</html>

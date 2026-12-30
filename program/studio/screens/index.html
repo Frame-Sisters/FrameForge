@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrameForge</title>
+<link rel="icon" href="/screens/icon.svg">
+<link rel="stylesheet" href="/screens/tokens.css">
+<link rel="stylesheet" href="/screens/style.css">
+</head>
+<body>
+<header id="top">
+  <img src="/screens/icon.svg" alt="" width="26" height="26"><b>FrameForge</b><span id="who"></span><span class="grow"></span>
+  <button id="line" aria-expanded="false" aria-controls="jobs"></button>
+  <button id="comfy"></button>
+</header>
+<div id="old" class="note" hidden></div>
+<div id="side"><nav id="nav"></nav><button id="report" class="plain sub"></button></div>
+<main id="screen"></main>
+<footer id="foot"><span id="hint" class="grow"></span><button id="next" class="key"></button></footer>
+<aside id="jobs" hidden></aside>
+<div id="toast" role="alert" popover="manual"></div>
+<dialog id="trouble" aria-labelledby="whatwrong"></dialog>
+<dialog id="leaving" aria-labelledby="leavingtitle"></dialog>
+<dialog id="left" aria-labelledby="lefttitle"></dialog>
+<dialog id="zoom" tabindex="-1"></dialog>
+<script type="module" src="/screens/app.js"></script>
+</body>
+</html>

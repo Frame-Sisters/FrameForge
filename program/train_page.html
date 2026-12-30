@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프레임 포지 LoRA 굽기</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f7,#17191b);--card:light-dark(#fff,#202326);--line:light-dark(#d5d9dc,#3a3f43);
+--ink:light-dark(#1d2225,#e6e9eb);--sub:light-dark(#596268,#a0a9ae);--key:light-dark(#0b6b61,#5cc7b9);--keyink:light-dark(#fff,#0d1f1c);
+--bad:light-dark(#b3261e,#ff9a90)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+button{cursor:pointer}button:hover{border-color:var(--key)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--key);outline-offset:1px}
+main{max-width:1080px;margin:0 auto;padding:20px 20px 60px}
+h1{font-size:20px;margin:0 0 16px}h2{font-size:16.5px;margin:32px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.grow{flex:1;min-width:240px}
+.main{background:var(--key);color:var(--keyink);border-color:var(--key);padding:9px 26px;font-weight:700}
+.sub{color:var(--sub);font-size:13.5px}.bad{color:var(--bad)}
+.field{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;margin:14px 0;align-items:start}
+.field>:first-child{padding-top:6px}
+.choice{display:flex;flex-wrap:wrap;gap:8px}.choice label{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 14px;cursor:pointer}
+.choice label:has(:checked){border-color:var(--key);box-shadow:inset 0 0 0 1px var(--key)}#own{width:72px;padding:1px 6px}.choice [type=radio]{accent-color:var(--key);margin:0 6px 0 0}
+textarea{width:100%;resize:vertical;margin-bottom:6px;font-size:13.5px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px;margin-top:10px}.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+progress{width:100%;height:14px;accent-color:var(--key)}
+#warn,#error{border:1px solid var(--bad);border-radius:6px;padding:8px 14px;margin:0 0 14px;white-space:pre-line}
+.step{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.step .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.file{overflow-wrap:anywhere}.file+.pics{margin-top:4px}.step img{width:100%;display:block;border-radius:4px}
+pre{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 ui-monospace,Consolas,"Malgun Gothic",monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px}
+.lora{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer}
+@media(max-width:640px){.field{grid-template-columns:1fr}.step{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>LoRA 굽기</h1>
+<div id="error" class="bad" role="alert" hidden></div>
+
+<section id="job" hidden>
+  <div class="row"><strong id="jobName" class="grow"></strong>
+    <button id="pause">잠시 멈춤</button><button id="stop">여기서 끝내기</button>
+    <button id="open">폴더 열기</button><button id="copy" hidden>오류 복사</button><button id="again" hidden>새로 굽기</button></div>
+  <p id="jobText" role="status"></p>
+  <progress id="bar" max="1" value="0"></progress>
+  <p class="sub" id="jobSub"></p>
+  <details id="logBox"><summary class="sub">자세한 기록</summary><pre id="log"></pre></details>
+  <div id="jobSamples"></div>
+</section>
+
+<section id="form" hidden>
+  <div id="warn" hidden></div>
+  <div class="field"><span>그림 폴더</span><div>
+    <div class="row"><select id="folders" aria-label="학습용 폴더"></select><button id="pick">다른 폴더 고르기</button>
+      <input id="path" class="grow" placeholder="또는 폴더 주소 붙여 넣기" aria-label="폴더 주소" spellcheck="false"></div>
+    <div id="about"></div><div class="thumbs" id="thumbs"></div></div></div>
+  <div id="rest" hidden>
+    <div class="field"><label for="name">LoRA 이름</label><div><input id="name" maxlength="60" spellcheck="false"></div></div>
+    <div class="field"><span>학습량</span><div><div class="choice" id="passes">
+      <label><input type="radio" name="passes" value="5">한 장당 5번</label>
+      <label><input type="radio" name="passes" value="8" checked>8번</label>
+      <label><input type="radio" name="passes" value="12">12번</label>
+      <label><input type="radio" name="passes" value="own">직접 <input type="number" id="own" min="1" max="200" value="20" aria-label="한 장당 횟수">번</label></div>
+      <div class="sub" id="total"></div><div class="sub bad" id="few" hidden></div></div></div>
+    <div class="field"><span>세기</span><div><div class="choice" id="strength">
+      <label><input type="radio" name="strength" value="soft">약하게</label>
+      <label><input type="radio" name="strength" value="normal" checked>보통</label>
+      <label><input type="radio" name="strength" value="strong">강하게</label></div>
+      <div class="sub">그림체가 덜 배면 강하게, 그림이 망가지거나 다 비슷해지면 약하게 다시 구우세요.</div></div></div>
+    <div class="field"><span>시험 그림</span><div id="prompts"></div></div>
+    <div class="field"><span></span><div><button class="main" id="start">굽기 시작</button>
+      <div class="sub" id="gpu"></div></div></div>
+  </div>
+  <h2 id="lorasTitle" hidden>구운 LoRA</h2><div id="loras"></div>
+</section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const number = n => Math.round(n).toLocaleString("ko");
+const asked = new URLSearchParams(location.search).get("folder");  // artists.py opens the page like this
+const PROMPTS = 8, PICTURE = 47, AVERAGE = 120;  // seconds for one test picture, and to load everything again for the averaged LoRA
+let chosen = null, showForm = false, last = null, pictureKey = "";
+
+async function ask(path, body) {
+  let reply;
+  try {
+    reply = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  } catch { throw new Error("굽기 프로그램이 꺼져 있습니다. train.bat을 다시 열어 주세요. 굽던 LoRA는 계속 구워지고 있습니다."); }
+  const data = await reply.json();
+  if (!reply.ok) throw new Error(data.error || "잘못된 응답입니다.");
+  return data;
+}
+function fail(problem) { $("error").textContent = problem.message; $("error").hidden = false; }
+const act = work => async event => { event?.preventDefault?.(); $("error").hidden = true; try { await work(event); } catch (p) { fail(p); } };
+
+function time(seconds) {
+  const minutes = Math.max(1, Math.round(seconds / 60));
+  return minutes < 60 ? `${minutes}분` : `${Math.floor(minutes / 60)}시간 ${minutes % 60}분`;
+}
+const lap = times => times <= 10 ? 0.5 : times <= 20 ? 1 : Math.ceil(times / 20), each = laps => laps < 1 ? "반 바퀴마다" : laps === 1 ? "한 바퀴마다" : `${laps}바퀴마다`;  // as in recipes.py
+function loraRows(plan, job) {  // every saved LoRA and every round of test pictures, the newest first
+  const rows = new Map(job.samples.map(s => [s.step === null ? "average" : s.step, {pictures: s.pictures}]));
+  for (const f of job.files) {
+    const key = f.step ?? (f.file === plan.name + ".safetensors" ? "final" : "average");
+    rows.set(key, {pictures: [], ...rows.get(key), file: f.file});
+  }
+  const place = key => key === "average" ? Infinity : key === "final" ? Number.MAX_VALUE : key;
+  return [...rows].sort((a, b) => place(b[0]) - place(a[0])).map(([key, {pictures, file}]) => {
+    const row = make("div", null, "step"), label = make("div"), right = make("div"), pics = make("div", null, "pics");
+    label.append(make("strong", key === "average" ? "막판 평균" : key === "final" ? "완성본" : key ? `${number(key)}번` : "굽기 전"));
+    if (key > 0) label.append(make("div", `${+(key / plan.pictures).toFixed(1)}바퀴`, "sub"));
+    if (file) right.append(make("div", file + (pictures.length ? "" : rows.has(plan.steps) && key === "final" ? ` (${number(plan.steps)}번과 같은 LoRA)` : " (시험 그림 없음)"), "sub file"));
+    for (const picture of pictures) {
+      const link = make("a"), image = make("img");
+      link.href = image.src = `/sample?name=${encodeURIComponent(plan.name)}&file=${encodeURIComponent(picture)}`;
+      link.target = "_blank"; image.loading = "lazy"; image.alt = `${label.firstChild.textContent} 시험 그림`;
+      link.append(image); pics.append(link);
+    }
+    if (pictures.length) right.append(pics);
+    row.append(label, right);
+    return row;
+  });
+}
+
+/* ---------- the running training */
+const STATE = {starting: "준비하는 중입니다. 모델을 읽고 그림을 변환합니다.", ending: "마무리하는 중입니다.", averaging: "다 구웠습니다. 막판 저장본들을 평균 낸 LoRA를 만들고 시험 그림을 그리는 중입니다.", paused: "잠시 멈췄습니다. GPU 메모리를 비워 두었습니다.",
+  finished: "다 구웠습니다.", stopped: "중간에 끝냈습니다.", failed: "오류로 멈췄습니다."};
+const ASKED = {pause: "이번 단계가 끝나면 멈춥니다.", resume: "다시 시작하는 중입니다.", stop: "저장하고 끝내는 중입니다."};
+function showJob(job) {
+  const p = job.plan, over = ["finished", "stopped", "failed"].includes(job.state);
+  $("jobName").textContent = `${p.name} (그림 ${number(p.pictures)}장)`;
+  let text = STATE[job.state] || `${number(job.step)} / ${number(p.steps)}번` + (job.left != null ? `, ${time(job.left)} 남음` : "");
+  if (job.state === "stopped" && !job.files.length) text = "시작하기 전에 끝내서 저장된 LoRA가 없습니다.";
+  if (job.memory) text = "GPU 메모리가 모자라 멈췄습니다. ComfyUI나 게임을 끄고 새로 구워 주세요.";
+  $("jobText").textContent = job.asked ? ASKED[job.asked] : text;
+  $("jobText").className = job.state === "failed" ? "bad" : "";
+  $("bar").hidden = over && job.state !== "finished";
+  if (job.state === "starting") $("bar").removeAttribute("value"); else $("bar").value = ["finished", "averaging"].includes(job.state) ? 1 : job.step / p.steps;
+  $("jobSub").textContent = job.files.length ? `저장된 LoRA ${job.files.filter(f => f.step).length || job.files.length}개. 마음에 드는 줄에 적힌 파일을 쓰시면 됩니다. 그림을 누르면 원래 크기로 보입니다.`
+    : over ? "" : p.lap ? `${each(p.lap)} LoRA를 저장하고 시험 그림도 그립니다. 모두 ${p.at.length}개입니다.`
+    : p.sample_every > p.every ? `${number(p.every)}번마다 LoRA를 저장하고 ${number(p.sample_every)}번마다 시험 그림을 그립니다.`
+    : `${number(p.every)}번마다 LoRA를 저장하고 시험 그림도 그립니다.`;
+  $("pause").hidden = $("stop").hidden = over || ["ending", "averaging"].includes(job.state);
+  $("pause").textContent = job.state === "paused" ? "이어서 굽기" : "잠시 멈춤";
+  $("pause").disabled = !!job.asked || job.state === "starting"; $("stop").disabled = !!job.asked;
+  $("copy").hidden = job.state !== "failed"; $("again").hidden = !over;
+  $("log").textContent = job.log.join("\n");
+  const key = p.name + JSON.stringify([job.samples, job.files]);
+  if (key !== pictureKey) { pictureKey = key; $("jobSamples").replaceChildren(...loraRows(p, job)); }
+  document.title = (["running", "paused"].includes(job.state) ? `${Math.floor(100 * job.step / p.steps)}% ` : job.state === "finished" ? "완료 " : "") + "LoRA 굽기";
+}
+async function refresh() {
+  const job = (await ask("/api/state")).job, busy = job && !["finished", "stopped", "failed"].includes(job.state);
+  last = job;
+  const form = !job || (showForm && !busy);
+  if (form && $("form").hidden) await openForm();
+  $("job").hidden = form; $("form").hidden = !form;
+  if (!form) showJob(job);
+}
+async function poll() { try { await refresh(); if ($("error").textContent.includes("꺼져")) { $("error").hidden = true; $("error").textContent = ""; } } catch (p) { fail(p); } setTimeout(poll, 3000); }
+
+$("pause").onclick = act(async () => { await ask("/api/command", {command: last.state === "paused" ? "resume" : "pause"}); await refresh(); });
+let sure = 0;
+$("stop").onclick = act(async () => {
+  if (Date.now() - sure > 5000) { sure = Date.now(); $("stop").textContent = "정말 끝내기"; setTimeout(() => $("stop").textContent = "여기서 끝내기", 5000); return; }
+  sure = 0; $("stop").textContent = "여기서 끝내기";
+  await ask("/api/command", {command: "stop"}); await refresh();
+});
+$("open").onclick = act(() => ask("/api/open", {name: last.plan.name}));
+$("copy").onclick = act(async () => { await navigator.clipboard.writeText(last.copy); $("copy").textContent = "복사했습니다"; setTimeout(() => $("copy").textContent = "오류 복사", 2000); });
+$("again").onclick = act(async () => { showForm = true; await refresh(); });
+
+/* ---------- a new one */
+async function openForm() {
+  const info = await ask("/api/start");
+  const warn = [];
+  if (info.missing.length) warn.push(`아직 준비되지 않았습니다: ${info.missing.join(", ")}\ntrain_setup.bat을 더블클릭해 설치해 주세요.`);
+  $("warn").textContent = warn.join("\n"); $("warn").hidden = !warn.length;
+  $("start").disabled = !!info.missing.length;
+  const low = info.free != null && info.free < info.needs;
+  $("gpu").textContent = info.free == null ? "" : `GPU 메모리 ${(info.free / 1024).toFixed(1)}GB 비어 있음` + (low ? ". 모자랄 수 있으니 ComfyUI나 게임을 먼저 꺼 주세요." : "");
+  $("gpu").classList.toggle("bad", low);
+  $("folders").replaceChildren(new Option(info.folders.length ? "폴더 선택" : "datasets에 폴더 없음", ""),
+    ...info.folders.map(f => new Option(f.split(/[\\/]/).pop(), f)));
+  $("lorasTitle").hidden = !info.loras.length;
+  $("loras").replaceChildren(...info.loras.map(l => {
+    const box = make("details", null, "lora"), head = make("summary"), open = make("button", "폴더 열기");
+    head.append(make("strong", l.plan.name), make("span", `  그림 ${number(l.plan.pictures)}장, ${number(l.plan.steps)}번, LoRA ${l.files.length}개`, "sub"));
+    open.onclick = act(() => ask("/api/open", {name: l.plan.name}));
+    box.append(head, open, ...loraRows(l.plan, l)); return box;
+  }));
+  if (chosen) await useFolder(ask("/api/folder", {folder: chosen.folder}));
+  else if (info.folders.includes(asked)) { $("folders").value = asked; await useFolder(ask("/api/folder", {folder: asked})); }
+  else if (info.folders.length === 1) { $("folders").value = info.folders[0]; await useFolder(ask("/api/folder", {folder: info.folders[0]})); }
+}
+async function useFolder(promise) {
+  $("about").textContent = "읽는 중입니다.";
+  let data;
+  try { data = await promise; } catch (p) { $("about").textContent = ""; throw p; }
+  if (!data.folder) { $("about").textContent = ""; if (chosen) about(); return; }
+  chosen = data; about();
+  $("name").value = data.name;
+  $("thumbs").replaceChildren(...data.examples.map(path => { const i = make("img"); i.src = "/example?path=" + encodeURIComponent(path); i.alt = ""; return i; }));
+  const more = make("button", "시험 그림 추가");
+  const box = (text, i) => { const t = make("textarea"); t.rows = 3; t.value = text; t.setAttribute("aria-label", `시험 그림 ${i + 1}`); return t; };
+  more.onclick = () => {
+    const count = document.querySelectorAll("#prompts textarea").length, t = box("", count);
+    more.before(t); t.focus(); more.hidden = count + 1 >= PROMPTS;
+  };
+  $("prompts").replaceChildren(...data.prompts.map(box), more,
+    make("div", "굽는 동안 이 태그로 같은 그림을 되풀이해 그려, 그림체가 배는 정도를 보여 줍니다. 비운 칸은 그리지 않습니다.", "sub"));
+  $("rest").hidden = !data.count; total();
+}
+function about() {
+  $("about").replaceChildren(make("div", chosen.folder, "sub"),
+    make("div", chosen.count ? `그림 ${number(chosen.count)}장` + (chosen.without ? `, 캡션이 없어 빼는 그림 ${number(chosen.without)}장` : "") : "캡션(.txt)이 있는 그림이 없습니다.", chosen.count ? "" : "bad"));
+}
+const value = name => document.querySelector(`input[name=${name}]:checked`).value;
+const passes = () => Math.min(200, Math.max(1, Math.round(+(value("passes") === "own" ? $("own").value : value("passes"))) || 1));
+function total() {
+  if (!chosen?.count) return;
+  const steps = Math.max(10, chosen.count * passes()), drawn = [...document.querySelectorAll("#prompts textarea")].filter(t => t.value.trim()).length;
+  const saves = Math.ceil(passes() / lap(passes()));
+  const drawing = drawn && drawn * (saves + 2) * PICTURE + AVERAGE;
+  $("total").textContent = `그림 ${number(chosen.count)}장 × ${passes()}번 = 전체 ${number(steps)}번, 약 ${time(steps * 1.19 + drawing)}. ${each(lap(passes()))} LoRA를 저장하면서(모두 ${saves}개) 시험 그림도 그리고, 끝나면 막판 저장본들을 평균 낸 것도 만듭니다. 파일은 모두 약 ${((saves + 2) * 0.092).toFixed(1)}GB입니다.`;
+  $("few").hidden = steps >= 2000;
+  $("few").textContent = `그림이 적어 전체 횟수가 적습니다. 그림체가 덜 밸 수 있으니 한 장당 ${Math.min(200, Math.ceil(3000 / chosen.count))}번쯤을 추천합니다.`;
+}
+$("passes").oninput = $("prompts").oninput = total;
+$("own").onfocus = () => { $("own").select(); document.querySelector("input[name=passes][value=own]").checked = true; total(); };
+$("folders").onchange = act(() => $("folders").value && useFolder(ask("/api/folder", {folder: $("folders").value})));
+$("pick").onclick = act(() => { $("folders").value = ""; return useFolder(ask("/api/pick", {})); });
+$("path").onchange = act(() => { if (!$("path").value.trim()) return; $("folders").value = ""; return useFolder(ask("/api/folder", {folder: $("path").value})); });
+$("start").onclick = act(async () => {
+  $("start").disabled = true;
+  try {
+    await ask("/api/train", {folder: chosen.folder, name: $("name").value, strength: value("strength"), passes: passes(),
+      prompts: [...document.querySelectorAll("#prompts textarea")].map(t => t.value)});
+    showForm = false; await refresh(); scrollTo(0, 0);
+  } finally { $("start").disabled = false; }
+});
+poll();
+</script>
+</body>
+</html>

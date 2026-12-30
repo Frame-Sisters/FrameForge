@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame Sisters Manual</title>
+<meta name="claude:search" content="Frame Sisters manual in English, Korean, Japanese, Chinese and Spanish: install, first LoRA, the seven steps, Frame Search, Frame Brush, glossary.">
+<style>
+:root{color-scheme:dark;--bg:#1a2425;--side:#1f2d2e;--pan:#253435;--in:#324647;--dk:#131c1d;--line:#466365;--ink:#e8efec;--sub:#b3c5c1;--key:#8fcfc2;--go:#eeb98b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+html[lang=ja] body{font-family:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto Sans CJK JP",system-ui,sans-serif}
+html[lang=zh-Hans] body{font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+html[lang=zh-Hant] body{font-family:"Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",system-ui,sans-serif}
+html[lang=ja] body,html[lang^=zh] body{word-break:normal;line-break:strict}
+a{color:var(--key);text-underline-offset:3px}
+header{background:var(--dk);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header b{font-size:18px}
+header span{color:var(--sub);font-size:14px}
+#langs{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+#langs button{background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font:inherit;font-size:14px;cursor:pointer}
+#langs button[aria-pressed=true]{background:#8fcfc233;border-color:var(--key)}
+#langs button:disabled{opacity:.45;cursor:default}
+main{max-width:1040px;margin:0 auto;padding:24px 20px 80px;display:flow-root}
+h1{font-size:28px;margin:0 0 16px}
+h2{font-size:23px;margin:40px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px;clear:none}
+h3{font-size:18px;margin:28px 0 8px;border-bottom:1px solid var(--pan);padding-bottom:4px}
+h2,h3,[id^=fn]{scroll-margin-top:12px}
+h2 button{background:none;border:0;color:var(--sub);font:inherit;font-size:15px;cursor:pointer;padding:0 8px 0 0}
+h2 .n,h3 .n{color:var(--key);text-decoration:none;margin-right:8px}
+.who{float:right;width:310px;margin:0 0 16px 24px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pan);font-size:14px;line-height:1.55}
+.who>b{display:block;text-align:center;background:var(--in);padding:6px}
+.who .one{display:flex;gap:10px;padding:10px;border-top:1px solid var(--line);align-items:center}
+.who img{width:80px;height:132px;object-fit:contain;flex:none}
+.who strong{display:block;font-size:16px}
+.toc{display:inline-block;min-width:260px;background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 20px 12px;margin:8px 0 8px}
+.toc b{display:block;margin-bottom:4px}
+.toc a{text-decoration:none;display:block;line-height:1.9}
+.toc a.d3{padding-left:22px;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--in)}
+td:first-child,th:first-child{overflow-wrap:normal}
+td{background:var(--pan)}
+kbd{font:inherit;font-size:.92em;background:var(--in);border:1px solid var(--line);border-radius:5px;padding:0 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.note{border-left:4px solid var(--go);background:var(--pan);padding:8px 14px;margin:12px 0;border-radius:0 8px 8px 0;overflow:hidden}
+details{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.shot{border:2px dashed var(--line);border-radius:10px;color:var(--sub);text-align:center;padding:26px 14px;margin:12px 0;font-size:14px;overflow:hidden}
+.shot b{display:block;color:var(--ink)}
+figure{margin:14px 0;text-align:center}figure img{max-width:100%;border:1px solid var(--line);border-radius:8px}figcaption{color:var(--sub);font-size:14px}
+.copy{display:flex;gap:10px;align-items:flex-start;background:var(--dk);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}
+.copy b{flex:none;color:var(--key);font-size:14px}
+.copy code{flex:1;min-width:0;font:14px/1.6 ui-monospace,Consolas,monospace;user-select:all}
+.copy button{flex:none;background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font:inherit;font-size:14px;cursor:pointer}
+.src{display:inline-block;font-size:11px;line-height:1.5;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:2px;vertical-align:1px;white-space:nowrap;color:var(--sub)}
+.src.m{border-color:var(--go);color:var(--go)}.src.c{border-color:var(--key);color:var(--key)}.src.o{border-color:var(--ink);color:var(--ink)}
+sup{white-space:nowrap}
+th{overflow-wrap:normal}
+sup a{text-decoration:none;font-size:12px;margin-left:1px}
+#foot{margin-top:40px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+#up{position:fixed;right:14px;bottom:14px;background:var(--in);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+:target{background:#8fcfc21f}
+#rail{position:fixed;right:4px;top:50%;transform:translateY(-50%);max-height:84vh;display:flex;flex-direction:column;align-items:center;z-index:5}
+#rail a{position:relative;display:flex;align-items:center;justify-content:center;width:22px;flex:0 1 18px;min-height:8px}
+#rail a.d3{flex-basis:13px}
+#rail a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--line)}
+#rail a.d3::before{width:5px;height:5px}
+#rail a:hover::before,#rail a:focus-visible::before{background:var(--ink)}
+#rail a[aria-current]::before{background:var(--go);box-shadow:0 0 0 3px #eeb98b55}
+#rail span{position:absolute;right:24px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--dk);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:13px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
+#rail a:hover span,#rail a:focus-visible span{opacity:1;visibility:visible}
+#menubtn,#menu{display:none}
+@media (min-width:761px) and (max-width:1109px){main{padding-right:38px}}
+.pop{position:fixed;z-index:10;display:block;box-sizing:border-box;width:320px;max-width:calc(100vw - 16px);max-height:45vh;overflow:auto;background:var(--dk);color:var(--ink);border:1px solid var(--key);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:400;line-height:1.6;text-align:left;box-shadow:0 6px 20px #0008}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#rail span{transition:none}}
+@media (max-width:760px){#rail{display:none}
+#menubtn{display:block;position:fixed;right:14px;bottom:58px;z-index:6;background:var(--in);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+#menu.open{display:block;position:fixed;right:14px;bottom:104px;z-index:6;width:280px;max-width:calc(100vw - 28px);max-height:60vh;overflow:auto;background:var(--dk);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+#menu a{display:block;text-decoration:none;line-height:2.1}
+#menu a.d3{padding-left:20px;font-size:14px}
+#menu a[aria-current]{color:var(--go)}
+.who{float:none;width:auto;margin:0 0 16px}.toc{display:block}main{padding:18px 14px 70px}}
+</style>
+</head>
+<body>
+<header><b id="t"></b><span id="s"></span><nav id="langs"></nav></header>
+<main id="doc"></main>
+<nav id="rail"></nav>
+<button id="menubtn" type="button" aria-expanded="false" aria-controls="menu"></button><nav id="menu"></nav>
+<a id="up" href="#top"></a>
+<script src="lang/en.js"></script>
+<script src="lang/ko.js"></script>
+<script src="lang/ja.js"></script>
+<script src="lang/es.js"></script>
+<script src="lang/zh-Hans.js"></script>
+<script src="lang/zh-Hant.js"></script>
+<script>
+// The frame. All words come from lang/<code>.js; a new language is that file plus one <script> line above.
+"use strict";
+const LANGS = {en: "English", ko: "한국어", ja: "日本語", es: "Español", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"};
+let code = "en";
+try { const kept = localStorage.ffManualLang; if (window.MANUAL[kept]) code = kept; } catch {}
+let M = window.MANUAL[code];
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+let heads = [], shown = [], notes = [];  // of the language on screen
+function readHeads() {  // {level, id, title, num}
+  heads = [];
+  let a = 0, b = 0;
+  for (const line of M.body.split("\n")) {
+    const m = line.match(/^(={2,3}) (.+) \| ([\w-]+)$/);
+    if (!m) continue;
+    const level = m[1].length; if (level === 2) { a++; b = 0; } else b++;
+    heads.push({level, title: m[2], id: m[3], num: level === 2 ? `${a}.` : `${a}.${b}.`});
+  }
+}
+function inline(text) {
+  return esc(text)
+    .replace(/\(\((.+?)\)\)(?!\))/g, (_, n) => { notes.push(n); const k = notes.length; return `<sup id="fnref${k}"><a href="#fn${k}">[${k}]</a></sup>`; })
+    .replace(/~~(.+?)~~/g, "<kbd>$1</kbd>")
+    .replace(/\[\[([\w-]+)\|(.+?)\]\]/g, '<a href="#$1">$2</a>')
+    .replace(/\[\[(https:[^|\]]+)\|(.+?)\]\]/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$2</a>')
+    .replace(/\{([mco])\}/g, (_, k) => `<span class="src ${k}">${M.ui.src[k]}</span>`)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+}
+const cells = line => line.slice(1, -1).split(/\|(?![^\[]*\]\])/).map(c => inline(c.trim()));
+function render() {
+  const out = [], lines = M.body.split("\n");
+  let section = false;
+  const sisters = `<aside class="who"><b>${M.ui.sisters}</b>${M.sisters.map(s => `<div class="one"><img src="${s.src || `img/${s.img}.webp`}" alt="${s.name}"><div><strong><a href="#${s.to}">${s.name}</a></strong>${s.app}<br>${s.text}</div></div>`).join("")}</aside>`;
+  const toc = `<nav class="toc" id="toc"><b>${M.ui.toc}</b>${heads.filter(h => h.level === 2 || !h.id.startsWith("t-")).map(h => `<a class="d${h.level}" href="#${h.id}">${h.num} ${esc(h.title)}</a>`).join("")}</nav>`;
+  out.push(`<span id="top"></span>`, `<h1>${M.ui.title}</h1>`, sisters);
+  let tocDone = false;
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i], m;
+    if (!line.trim()) continue;
+    if (m = line.match(/^(={2,3}) (.+) \| ([\w-]+)$/)) {
+      const h = heads.find(x => x.id === m[3]);
+      if (h.level === 2) {
+        if (!tocDone) { out.push(toc); tocDone = true; }
+        if (section) out.push("</section>");
+        out.push(`<h2 id="${h.id}"><button type="button" aria-expanded="true" title="${M.ui.fold}">▼</button><a class="n" href="#toc">${h.num}</a>${esc(h.title)}</h2><section>`);
+        section = true;
+      } else out.push(`<h3 id="${h.id}"><a class="n" href="#toc">${h.num}</a>${esc(h.title)}</h3>`);
+    } else if (line.startsWith(":::fold ")) out.push(`<details><summary>${inline(line.slice(8))}</summary>`);
+    else if (line === ":::") out.push("</details>");
+    else if (m = line.match(/^\[shot: ([\w-]+) \| (.+?) \| (.+)\]$/)) out.push(M.shots?.[m[1]] ? `<figure data-shot="${m[1]}"><img src="${M.shots[m[1]]}" alt="${esc(m[3])}"><figcaption>${esc(m[2])}: ${esc(m[3])}</figcaption></figure>` : `<div class="shot" data-shot="${m[1]}"><b>${M.ui.shot}: ${esc(m[2])}</b>${esc(m[3])}</div>`);
+    else if (m = line.match(/^\[copy: (.+?) \| (.+)\]$/)) out.push(`<div class="copy"><b>${esc(m[1])}</b><code>${esc(m[2])}</code><button type="button">${M.ui.copy}</button></div>`);
+    else if (line.startsWith("> ")) out.push(`<div class="note">${inline(line.slice(2))}</div>`);
+    else if (line.startsWith("| ")) {
+      const rows = []; while (lines[i]?.startsWith("| ")) rows.push(cells(lines[i++])); i--;
+      out.push(`<div class="tw"><table><tr>${rows[0].map(c => `<th>${c}</th>`).join("")}</tr>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`);
+    } else if (/^(- |\d+\. )/.test(line)) {
+      const tag = line.startsWith("-") ? "ul" : "ol", items = [];
+      while (/^(- |\d+\. )/.test(lines[i] || "")) items.push(lines[i++].replace(/^(- |\d+\. )/, "")); i--;
+      out.push(`<${tag}>${items.map(x => `<li>${inline(x)}</li>`).join("")}</${tag}>`);
+    } else out.push(`<p>${inline(line)}</p>`);
+  }
+  if (section) out.push("</section>");
+  out.push(`<div id="foot"><p><b>${M.ui.notes}</b></p>${notes.map((n, i) => `<p id="fn${i + 1}"><a href="#fnref${i + 1}">[${i + 1}]</a> ${inline(n)}</p>`).join("")}</div>`);
+  return out.join("\n");
+}
+for (const [key, name] of Object.entries(LANGS)) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = name; b.lang = key; b.disabled = !window.MANUAL[key];
+  b.onclick = () => {  // drawn again in place: a framed page may refuse a reload or keep nothing
+    if (key === code) return;
+    code = key; M = window.MANUAL[code];
+    try { localStorage.ffManualLang = key; } catch {}
+    paint();
+    mark();
+  };
+  langs.append(b);
+}
+const fold = (h2, open) => { h2.nextElementSibling.hidden = !open; const b = h2.firstElementChild; b.textContent = open ? "▼" : "▶"; b.title = open ? M.ui.fold : M.ui.unfold; b.setAttribute("aria-expanded", open); };
+function paint() {
+  shut(); menuOpen(false);
+  readHeads(); notes = [];
+  document.documentElement.lang = code;
+  document.title = M.ui.title;
+  document.querySelector('meta[name="claude:search"]').content = M.ui.search;
+  t.textContent = M.ui.title; s.textContent = M.ui.sub; up.textContent = "▲ " + M.ui.top;
+  for (const b of langs.children) b.setAttribute("aria-pressed", b.lang === code);
+  doc.innerHTML = render();
+  for (const h2 of doc.querySelectorAll("h2")) h2.firstElementChild.onclick = () => fold(h2, h2.nextElementSibling.hidden);
+  fold(document.getElementById("adv"), false);  // the chapter for those who take things apart starts folded
+  shown = heads.filter(x => x.level === 2 || !x.id.startsWith("t-"));
+  rail.setAttribute("aria-label", M.ui.toc); menubtn.textContent = M.ui.toc;
+  rail.innerHTML = shown.map(x => `<a class="d${x.level}" href="#${x.id}" aria-label="${x.num} ${esc(x.title)}"><span aria-hidden="true">${x.num} ${esc(x.title)}</span></a>`).join("");
+  menu.innerHTML = shown.map(x => `<a class="d${x.level}" href="#${x.id}">${x.num} ${esc(x.title)}</a>`).join("");
+  for (const a of doc.querySelectorAll("sup a")) {
+    a.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(a); });
+    a.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") later(); });
+    a.addEventListener("focus", () => { if (!touched) show(a); });
+    a.addEventListener("click", e => { if (touched) { e.preventDefault(); e.stopPropagation(); show(a); } else shut(); });
+  }
+}
+/* A link into a folded part opens it first. */
+function reveal() {
+  const to = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!to) return;
+  const section = to.closest("section") || (to.tagName === "H2" ? to.nextElementSibling : null);
+  if (section?.hidden) fold(section.previousElementSibling, true);
+  to.closest("details")?.setAttribute("open", "");
+  to.scrollIntoView();
+}
+addEventListener("hashchange", reveal);
+/* Copy a tag line. A page opened from a file, or framed, may refuse the clipboard: the old way is tried next, and then the line is left selected. */
+doc.addEventListener("click", async e => {
+  const b = e.target.closest(".copy button");
+  if (!b) return;
+  const line = b.previousElementSibling, pick = getSelection(), range = document.createRange();
+  let done = false;
+  try { await navigator.clipboard.writeText(line.textContent); done = true; }
+  catch { range.selectNodeContents(line); pick.removeAllRanges(); pick.addRange(range); try { done = document.execCommand("copy"); } catch {} if (done) pick.removeAllRanges(); }
+  b.textContent = done ? M.ui.copied : M.ui.select;
+  clearTimeout(b.back); b.back = setTimeout(() => b.textContent = M.ui.copy, 2000);
+});
+doc.addEventListener("click", e => { if (e.target.closest("a[href^='#']")) setTimeout(reveal); });
+
+/* Dots beside the scrollbar, and on narrow screens a button that opens the same list. Titles come from the language file. */
+const menuOpen = open => { menu.classList.toggle("open", open); menubtn.setAttribute("aria-expanded", open); };
+menubtn.onclick = () => menuOpen(!menu.classList.contains("open"));
+for (const nav of [rail, menu]) nav.addEventListener("click", e => { if (e.target.closest("a")) { menuOpen(false); setTimeout(reveal); } });
+function mark() {
+  let now = shown[0].id;
+  for (const x of shown) { const el = document.getElementById(x.id); if (el.offsetParent && el.getBoundingClientRect().top <= 90) now = x.id; }
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {  // the last parts may never reach the top
+    const to = location.hash.slice(1), seen = shown.filter(x => document.getElementById(x.id).offsetParent);
+    now = seen.some(x => x.id === to) && document.getElementById(to).getBoundingClientRect().top >= 0 ? to : seen.at(-1).id;
+  }
+  for (const a of [...rail.children, ...menu.children]) a.getAttribute("href") === "#" + now ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
+}
+addEventListener("scroll", mark, {passive: true}); addEventListener("resize", mark); doc.addEventListener("click", () => setTimeout(mark));
+
+/* Footnotes open beside their number: on hover and keyboard focus, and on a tap where a click would otherwise jump. */
+let pop = null, from = null, wait = 0, touched = false;
+const shut = () => { clearTimeout(wait); pop?.remove(); from?.removeAttribute("aria-describedby"); pop = from = null; };
+const later = () => { clearTimeout(wait); wait = setTimeout(shut, 250); };
+function place() {
+  const r = from.getBoundingClientRect();
+  pop.style.visibility = r.bottom < 0 || r.top > innerHeight ? "hidden" : "";  // focus may still be scrolling its number into view
+  const room = document.documentElement.clientWidth - (rail.offsetWidth ? 30 : 8);
+  pop.style.left = Math.max(8, Math.min(r.left - 20, room - pop.offsetWidth)) + "px";
+  const below = r.bottom + 6;
+  pop.style.top = Math.max(8, below + pop.offsetHeight <= innerHeight - 8 ? below : r.top - 6 - pop.offsetHeight) + "px";
+}
+function show(a) {
+  clearTimeout(wait);
+  if (from === a) return;
+  shut();
+  const note = document.getElementById(a.getAttribute("href").slice(1)).cloneNode(true);
+  note.firstElementChild.remove();
+  from = a; pop = document.createElement("span"); pop.className = "pop"; pop.id = "pop"; pop.setAttribute("role", "tooltip"); pop.innerHTML = note.innerHTML;
+  pop.onpointerenter = () => clearTimeout(wait);
+  pop.onpointerleave = e => { if (e.pointerType === "mouse") later(); };
+  a.parentElement.after(pop); a.setAttribute("aria-describedby", "pop"); place();
+}
+addEventListener("pointerdown", e => { touched = e.pointerType !== "mouse"; if (pop && !pop.contains(e.target) && !from.contains(e.target)) shut(); }, true);
+addEventListener("keydown", e => { touched = false; if (e.key !== "Escape") return; const back = pop?.contains(document.activeElement) && from; shut(); menuOpen(false); back && back.focus({preventScroll: true}); shut(); }, true);
+addEventListener("pointerdown", e => { if (!menu.contains(e.target) && e.target !== menubtn) menuOpen(false); });
+doc.addEventListener("focusout", e => { if (pop && e.relatedTarget && !pop.contains(e.relatedTarget) && e.relatedTarget !== from) shut(); });
+doc.addEventListener("click", e => { if (pop && pop.contains(e.target) && e.target.closest("a")) setTimeout(shut); });
+addEventListener("scroll", () => pop && place(), {passive: true}); addEventListener("resize", () => pop && place());
+paint(); reveal(); mark();
+</script>
+</body>
+</html>

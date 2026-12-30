@@ -1,0 +1,8 @@
+/* The shared look of every FrameForge page: the window (index.html), the tag page (server.py THEME) and the error window (forge.py).
+   Colours: --key mint = what is chosen or kept, --go apricot = the one thing to press in a part, --hot soft red = drop or delete (outline, with ✕ and words).
+   Spacing: --s1..--s2 inside a part, --s3..--s5 between parts. Text: --t-xs is the smallest. */
+:root{color-scheme:dark;
+  --bg:#1a2425;--side:#1f2d2e;--pan:#253435;--in:#324647;--dk:#131c1d;--line:#466365;--ink:#e8efec;--sub:#b3c5c1;
+  --key:#8fcfc2;--on:#12302b;--pick:#8fcfc233;--keep:#5d9c8f;--go:#eeb98b;--on-go:#301d0d;--hot:#eea79d;--on-hot:#3a1512;--warn:#e6c07a;--copy:#c9a7e8;--veil:#0b1112;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;
+  --t-xs:13px;--t-s:14px;--t:15px;--t-m:16px;--t-h2:17px;--t-h1:22px}

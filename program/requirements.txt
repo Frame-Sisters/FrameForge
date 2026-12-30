@@ -1,0 +1,6 @@
+av
+numpy
+onnxruntime
+opencv-python-headless
+yt-dlp[default]
+pywebview

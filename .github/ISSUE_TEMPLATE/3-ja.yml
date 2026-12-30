@@ -1,0 +1,41 @@
+name: "日本語"
+description: "不具合の報告や要望を書いてください。"
+labels: ["lang: ja"]
+body:
+  - type: markdown
+    attributes:
+      value: "このページは誰でも見られます。投稿する前に名前やフォルダーなどの個人情報は隠してください。成人向けの画像は添付しないでください。"
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "どんな内容ですか？"
+      options: ["不具合がある", "こんな機能がほしい"]
+    validations:
+      required: true
+  - type: textarea
+    id: tell
+    attributes:
+      label: "何が起きたか、またはほしいものを書いてください"
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: "どの段階でしたか？"
+      placeholder: "インストール、収集、下処理、一次選別、タグ付け、最終選別、学習、比較と承認"
+  - type: textarea
+    id: error
+    attributes:
+      label: "エラー情報（不具合のときだけ）"
+      description: "FrameForge の左下にある「エラー情報をコピー」を押して、ここに貼り付けてください。"
+      render: text
+  - type: input
+    id: gpu
+    attributes:
+      label: "グラフィックカード（不具合のときだけ）"
+      placeholder: "RTX 4070"
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "スクリーンショット（任意）"
+      description: "画像をこの欄にドラッグしてください。"

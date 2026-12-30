@@ -1,0 +1,9 @@
+# FrameForge program environment (.venv), NVIDIA graphics card. Versions as tested; yt-dlp stays unpinned because YouTube changes.
+av==19.1.0
+numpy==2.5.5
+onnxruntime-gpu[cuda,cudnn]==1.32.0
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+huggingface_hub==2.8.0
+pywebview==6.2.1
+yt-dlp[default,deno]

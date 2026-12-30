@@ -1,0 +1,41 @@
+name: "English"
+description: "Report a problem or suggest something."
+labels: ["lang: en"]
+body:
+  - type: markdown
+    attributes:
+      value: "This page is public. Hide names, folders and anything private before you post, and please do not attach adult pictures."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What is this about?"
+      options: ["Something broke", "I wish it had"]
+    validations:
+      required: true
+  - type: textarea
+    id: tell
+    attributes:
+      label: "What happened, or what would you like?"
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: "Which step?"
+      placeholder: "Install, Collect, Clean up, First pick, Tagging, Final selection, Training, Compare & approve"
+  - type: textarea
+    id: error
+    attributes:
+      label: "Error info (only if something broke)"
+      description: "In FrameForge, press \"Copy error info\" at the bottom left, then paste it here."
+      render: text
+  - type: input
+    id: gpu
+    attributes:
+      label: "Graphics card (only if something broke)"
+      placeholder: "RTX 4070"
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "Screenshot (optional)"
+      description: "Drag the picture into this box."

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프레임 포지 태그 고치기</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f7,#17191b);--card:light-dark(#fff,#202326);--line:light-dark(#d5d9dc,#3a3f43);
+--ink:light-dark(#1d2225,#e6e9eb);--sub:light-dark(#596268,#a0a9ae);--key:light-dark(#0b6b61,#5cc7b9);--keyink:light-dark(#fff,#0d1f1c);
+--bad:light-dark(#b3261e,#ff9a90);
+--hot:var(--bad);--go:var(--key);--on-go:var(--keyink);--pan:var(--card);--dk:light-dark(#e6e9eb,#0e1011);
+--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.55 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+:lang(ja) body,:lang(zh-Hans) body,:lang(zh-Hant) body{word-break:normal}
+button,input,select{font:inherit;color:inherit;background:var(--in,var(--card));border:1px solid var(--line);border-radius:7px;padding:6px 13px}
+input,select{background:var(--dk)}input[type=checkbox]{accent-color:var(--key);margin:0 6px 0 0}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--key)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--key);outline-offset:1px}a{color:var(--key)}
+.main{background:var(--go);color:var(--on-go);border-color:var(--go);font-weight:700}
+.hot{background:none;border-color:var(--hot);color:var(--hot)}.hot::before{content:"✕\a0"}button.hot:hover:not(:disabled){border-color:var(--hot);background:#eea79d22}
+.plain{background:none;border-color:transparent}
+.sub{color:var(--sub);font-size:13.5px}.row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+#error{background:var(--bad);color:light-dark(#fff,#2a0906);padding:var(--s2) var(--s3)}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:var(--s2) var(--s3);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);align-items:center}
+header>.row:last-child{flex:1}#find{width:230px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,34vw)}
+#grid{overflow-y:auto;padding:var(--s3) var(--s3) 30vh;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:var(--s2);align-content:start;user-select:none}
+.pic{position:relative;height:215px;padding:0;overflow:hidden;background:var(--dk);border-width:2px}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic[aria-pressed=true]{outline:3px solid var(--key);outline-offset:-1px}
+.pic[aria-pressed=true]::before{content:"✓";position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--key);color:var(--keyink);font-weight:700;line-height:24px}
+.pic.edited::after{content:var(--edited,"고침");position:absolute;right:5px;bottom:5px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:12px}
+aside{border-left:1px solid var(--line);background:var(--card);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s3);min-height:0}
+#large{height:38vh;flex:none;display:flex;justify-content:center}#large img{max-width:100%;max-height:100%;object-fit:contain}
+form input{flex:1;min-width:0}
+#tags{overflow-y:auto;flex:1;min-height:0}#tags ul{list-style:none;margin:0 0 var(--s4);padding:0}#tags h2{font-size:14px;margin:0 0 var(--s2)}
+#tags li{display:flex;gap:var(--s2);align-items:center;min-height:38px;padding:var(--s1) 0;border-bottom:1px solid var(--line)}#tags li button{padding:2px 10px;font-size:13.5px;flex:none}
+#tags li button.name{flex:1}
+.mine{color:var(--key);font-weight:700}.gone{text-decoration:line-through;color:var(--sub)}
+.name{border:0;background:none;padding:2px 0!important;text-align:left}.name:hover{text-decoration:underline}
+.empty{grid-column:1/-1;margin:16vh auto;text-align:center;color:var(--sub)}
+@media(max-width:900px){header>.row:last-child{flex-basis:100%}#grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.pic{height:180px}}
+@media(max-width:640px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#large{display:none}}
+</style>
+</head>
+<body>
+<div id="error" role="alert" hidden></div>
+<header>
+  <div class="row"><a id="back" href="/">← 돌아가기</a><strong id="title" class="grow">불러오는 중입니다.</strong><button id="undo" disabled>되돌리기 (Ctrl+Z)</button></div>
+  <div class="row"><select id="mode" aria-label="그림 거르기"><option value="with">이 태그가 있는 그림</option><option value="without">이 태그가 없는 그림</option></select>
+    <input id="find" list="known" placeholder="태그 (비우면 전체)" aria-label="거를 태그" spellcheck="false">
+    <label class="row sub" style="gap:4px"><input type="checkbox" id="edited">직접 고친 그림만</label>
+    <span class="grow"></span><button id="all" class="plain">보이는 그림 모두 고르기</button><button id="none" class="plain">선택 풀기</button></div>
+</header>
+<main>
+  <div id="grid"></div>
+  <aside>
+    <div id="large"></div>
+    <strong id="chosen" role="status"></strong>
+    <form id="add" class="row"><input id="tag" list="known" placeholder="더할 태그, 쉼표로 여러 개" aria-label="더할 태그" autocomplete="off" spellcheck="false"><button class="main">더하기</button></form>
+    <div id="tags"></div>
+  </aside>
+</main>
+<datalist id="known"></datalist>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+// The window of FrameForge puts its words in window.WORDS (studio/words.py); on its own the page stays Korean.
+const tr = (text, ...values) => (window.WORDS?.words[text] || text).replace(/\{(\d+)\}/g, (_, at) => values[at] ?? "");
+const make = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e; };
+const number = n => n.toLocaleString(window.WORDS?.language || "ko");
+const artist = new URLSearchParams(location.search).get("name");
+let heading = "", pictures = [], shown = [], picked = new Set(), last = null, undo = [], chain = Promise.resolve();
+
+function fail(text) { $("error").textContent = text; $("error").hidden = !text; }
+async function call(body) {
+  let reply;
+  try {
+    reply = await fetch("/api/tags" + (body ? "" : location.search), body && {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  } catch { throw new Error(tr("프로그램이 꺼져 있습니다. {0}을 다시 연 뒤 새로고침해 주세요.", artist ? "artists.bat" : "review.bat")); }
+  const data = await reply.json();
+  if (!reply.ok) throw new Error(data.error === "bad request" ? tr("잘못된 요청입니다.") : data.error);
+  return data;
+}
+// Danbooru writes blue_hair, captions say blue hair. Faces such as ^_^ or o_o stay.
+const clean = text => { const t = text.trim().replace(/\s+/g, " ").toLowerCase(); return t.length > 3 && !t.startsWith("score_") ? t.replace(/(?<=[\p{L}\p{N})!?.])_(?=[\p{L}\p{N}(])/gu, " ") : t; };
+const split = text => [...new Set(text.split(",").map(clean).filter(Boolean))];
+const settle = p => { p.now = new Set([...p.made.filter(t => !p.edit.remove.includes(t)), ...p.edit.add]); };
+
+/* ---------- changing tags */
+function change(list, tags, on) {
+  const before = [];
+  for (const p of list) {
+    const {add, remove} = p.edit, next = {add: [...add], remove: [...remove]};
+    for (const t of tags) {
+      if (on === p.now.has(t)) continue;
+      if (p.made.includes(t)) next.remove = on ? next.remove.filter(x => x !== t) : [...next.remove, t];
+      else next.add = on ? [...next.add, t] : next.add.filter(x => x !== t);
+    }
+    if (next.add.length !== add.length || next.remove.length !== remove.length) { before.push([p, p.edit]); p.edit = next; settle(p); }
+  }
+  if (before.length) { undo.push(before); store(before.map(([p]) => p)); }
+  paint();
+}
+function store(list) {
+  const items = Object.fromEntries(list.map(p => [p.key, p.edit]));
+  // Inside the window of FrameForge the window saves (lib.js), so that the editor can go away at any moment.
+  const host = window.parent !== window && window.parent.keep, body = {name: artist, items};
+  const sent = host ? host(body) : chain.then(() => call(body));
+  chain = sent.then(() => fail(""), problem => fail(tr("저장하지 못했습니다. ") + problem.message));
+}
+function takeBack() {
+  const before = undo.pop();
+  if (!before) return;
+  for (const [p, edit] of before) { p.edit = edit; settle(p); }
+  store(before.map(([p]) => p)); paint();
+}
+$("add").onsubmit = event => { event.preventDefault(); const tags = split($("tag").value); if (picked.size && tags.length) { change([...picked], tags, true); $("tag").value = ""; } };
+$("undo").onclick = takeBack;
+document.addEventListener("keydown", event => {
+  if (event.ctrlKey && event.code === "KeyZ" && !(event.target.matches("input") && event.target.value)) { event.preventDefault(); takeBack(); }
+});
+
+/* ---------- pictures */
+function filter() {
+  const tag = clean($("find").value), has = $("mode").value === "with";
+  shown = pictures.filter(p => (!tag || p.now.has(tag) === has) && (!$("edited").checked || p.edit.add.length || p.edit.remove.length));
+  picked.clear(); last = null;
+  for (const p of pictures) p.cell = null;
+  $("grid").replaceChildren(...shown.map((p, i) => {
+    p.cell = make("button", {className: "pic", title: p.name, onclick: event => pick(i, event.shiftKey)}, make("img", {src: p.small, loading: "lazy", alt: p.name, draggable: false}));
+    p.cell.onmouseenter = () => look(p);
+    return p.cell;
+  }));
+  if (!shown.length) $("grid").append(make("p", {className: "empty", textContent: tr("여기에 해당하는 그림이 없습니다.")}));
+  $("grid").scrollTop = 0;
+  paint();
+}
+function pick(i, range) {
+  const p = shown[i];
+  if (range && last !== null) for (const q of shown.slice(Math.min(i, last), Math.max(i, last) + 1)) picked.add(q);
+  else if (!picked.delete(p)) picked.add(p);
+  last = i; look(p); paint();
+}
+function look(p) { if ($("large").firstChild?.dataset.key !== p.key) { const image = make("img", {src: p.large, alt: p.name}); image.dataset.key = p.key; $("large").replaceChildren(image); } }
+function show(tag) { $("find").value = tag; $("mode").value = "with"; filter(); }
+
+function paint() {
+  for (const p of shown) { p.cell.setAttribute("aria-pressed", picked.has(p)); p.cell.classList.toggle("edited", !!(p.edit.add.length || p.edit.remove.length)); }
+  const list = picked.size ? [...picked] : shown, counts = new Map(), mine = new Set(), gone = new Map();
+  for (const p of list) {
+    for (const t of p.now) counts.set(t, (counts.get(t) || 0) + 1);
+    for (const t of p.edit.add) mine.add(t);
+    for (const t of p.edit.remove) gone.set(t, (gone.get(t) || 0) + 1);
+  }
+  $("chosen").textContent = picked.size ? tr("고른 그림 {0}장", number(picked.size)) : tr("그림을 눌러 고르세요. Shift를 누른 채 누르면 사이까지 고릅니다.");
+  $("add").hidden = !picked.size; $("none").disabled = !picked.size; $("all").disabled = !shown.length; $("undo").disabled = !undo.length;
+  $("title").textContent = `${heading}: ` + (shown.length < pictures.length ? tr("{0}장 중 {1}장", number(pictures.length), number(shown.length)) : tr("그림 {0}장", number(pictures.length)));
+  const line = (t, n, removed) => {
+    const name = make("button", {className: "name grow " + (removed ? "gone" : mine.has(t) ? "mine" : ""), textContent: t, title: tr("이 태그가 있는 그림만 보기"), onclick: () => show(t)});
+    const row = make("li", {}, name, make("span", {className: "sub", textContent: list.length > 1 ? tr("{0}장", number(n)) : ""}));
+    if (picked.size) {
+      if (removed) row.append(make("button", {textContent: tr("되살리기"), onclick: () => change(list.filter(p => p.edit.remove.includes(t)), [t], true)}));
+      else {
+        if (n < list.length) row.append(make("button", {textContent: tr("모두에"), title: tr("고른 그림 모두에 더하기"), onclick: () => change(list, [t], true)}));
+        row.append(make("button", {className: "hot", textContent: tr("빼기"), onclick: () => change(list, [t], false)}));
+      }
+    }
+    return row;
+  };
+  const at = $("tags").scrollTop;
+  // One picture keeps the order of its caption, several are sorted by how many have the tag.
+  const order = list.length > 1 ? [...counts].sort((a, b) => b[1] - a[1]) : [...counts];
+  $("tags").replaceChildren(make("h2", {textContent: picked.size ? tr("들어 있는 태그") : tr("보이는 그림의 태그")}), make("ul", {}, ...order.map(([t, n]) => line(t, n))),
+    ...(gone.size && picked.size ? [make("h2", {textContent: tr("뺀 태그")}), make("ul", {}, ...[...gone].map(([t, n]) => line(t, n, true)))] : []));
+  $("tags").scrollTop = at;
+}
+function known() {
+  const all = new Set(); for (const p of pictures) for (const t of p.now) all.add(t);
+  $("known").replaceChildren(...[...all].sort().map(t => make("option", {value: t})));
+}
+$("find").onchange = $("mode").onchange = $("edited").onchange = filter;
+$("all").onclick = () => { picked = new Set(shown); paint(); };
+$("none").onclick = () => { picked.clear(); last = null; paint(); };
+$("tag").onfocus = $("find").onfocus = known;
+$("back").onclick = async event => { event.preventDefault(); await chain; if ($("error").hidden) location.href = $("back").href; };
+document.documentElement.lang = window.WORDS?.language || "ko";
+document.title = tr("프레임 포지 태그 고치기");
+document.body.style.setProperty("--edited", JSON.stringify(tr("고침")));
+for (const [looks, what, text] of [["#back", "textContent", tr("← 돌아가기")], ["#title", "textContent", tr("불러오는 중입니다.")], ["#undo", "textContent", tr("되돌리기 (Ctrl+Z)")],
+  ["#mode", "ariaLabel", tr("그림 거르기")], ["#mode [value=with]", "textContent", tr("이 태그가 있는 그림")], ["#mode [value=without]", "textContent", tr("이 태그가 없는 그림")],
+  ["#find", "placeholder", tr("태그 (비우면 전체)")], ["#find", "ariaLabel", tr("거를 태그")], ["#all", "textContent", tr("보이는 그림 모두 고르기")], ["#none", "textContent", tr("선택 풀기")],
+  ["#tag", "placeholder", tr("더할 태그, 쉼표로 여러 개")], ["#tag", "ariaLabel", tr("더할 태그")], ["#add button", "textContent", tr("더하기")]]) document.querySelector(looks)[what] = text;
+document.querySelector("#edited").parentNode.lastChild.textContent = tr("직접 고친 그림만");
+call().then(data => {
+  heading = data.title; $("back").href = data.back;
+  pictures = data.pictures; for (const p of pictures) { p.edit ||= {add: [], remove: []}; settle(p); }
+  filter();
+}).catch(problem => { $("title").textContent = ""; fail(problem.message); });
+</script>
+</body>
+</html>

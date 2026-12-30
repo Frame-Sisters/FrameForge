@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프레임 포지 검수</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f7,#17191b);--card:light-dark(#fff,#202326);--line:light-dark(#d5d9dc,#3a3f43);
+--ink:light-dark(#1d2225,#e6e9eb);--sub:light-dark(#596268,#a0a9ae);--key:light-dark(#0b6b61,#5cc7b9);--keyink:light-dark(#fff,#0d1f1c);
+--bad:light-dark(#b3261e,#ff9a90)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+font:15px/1.5 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 11px}
+button{cursor:pointer}button:hover{border-color:var(--key)}button:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--key);outline-offset:1px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+nav,form,.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav button[aria-current=true]{border-color:var(--key);color:var(--key);font-weight:700}
+form{margin-left:auto}#url{width:270px}#count{width:68px}
+.main{background:var(--key);color:var(--keyink);border-color:var(--key)}
+#job{padding:8px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+#job .row{gap:12px}#jobText{flex:1;min-width:200px;overflow-wrap:anywhere}progress{width:180px;accent-color:var(--key)}
+details{font-size:13.5px;color:var(--sub)}pre{margin:6px 0 0;max-height:180px;overflow:auto;white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,"Malgun Gothic",monospace}
+.sub{color:var(--sub);font-size:13.5px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,38vw)}
+#grid{overflow-y:auto;padding:0 16px 24px;position:relative}
+section h2{position:sticky;top:0;z-index:1;background:var(--bg);font-size:15.5px;margin:0;padding:12px 0 8px;display:flex;gap:10px;align-items:baseline}
+section h2 .sub{font-weight:400;white-space:nowrap}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.wide .cells{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.wide .cell{aspect-ratio:16/9}
+.cell{padding:0;overflow:hidden;position:relative;aspect-ratio:9/16;scroll-margin:56px 0 16px;background:light-dark(#e6e9eb,#0e1011)}
+.cell img{width:100%;height:100%;object-fit:contain;display:block}
+.cell.on{outline:4px solid var(--key);outline-offset:-4px}
+.cell.drop img{opacity:.3}
+.cell span{position:absolute;left:6px;top:6px;padding:0 7px;border-radius:4px;font-size:12.5px;background:var(--card)}
+.cell.drop span{color:var(--bad)}.cell.keep span{color:var(--key)}
+#view{border-left:1px solid var(--line);background:var(--card);padding:12px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+#view .pic{flex:1;min-height:0;display:flex;justify-content:center}#view img{max-width:100%;max-height:100%;object-fit:contain}
+#view h3{margin:0;font-size:15.5px}#view .act button{flex:1;padding:9px}
+#keep.now{border-color:var(--key);color:var(--key);font-weight:700}#drop.now{border-color:var(--bad);color:var(--bad);font-weight:700}
+kbd{border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:5px;font:12px ui-monospace,Consolas,monospace;opacity:.75}
+a{color:var(--key)}.empty{margin:15vh auto;text-align:center;color:var(--sub);max-width:420px}
+#error{background:var(--bad);color:light-dark(#fff,#2a0906);padding:8px 16px}
+@media(max-width:800px){body{height:auto}main{display:flex;flex-direction:column-reverse}#view{border:0;height:75vh}#grid{overflow:visible}form{margin:0}section h2{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <nav id="tabs" aria-label="보기"></nav>
+  <a href="/names">캐릭터 이름</a>
+  <a href="/picks">학습용 그림</a>
+  <div class="row" id="past" hidden>
+    <button id="done" title="지금 남긴 것과 버린 것을 이전 그림으로 돌려 화면에서 숨깁니다. 판정은 그대로입니다.">본 그림 숨기기</button>
+    <label id="oldLabel"><input type="checkbox" id="old"> <span id="oldText"></span></label>
+  </div>
+  <select id="channel" aria-label="채널" hidden></select>
+  <form id="collect">
+    <input id="url" placeholder="채널 또는 영상 주소" aria-label="채널 또는 영상 주소" title="영상 주소를 넣으면 그 영상만 받습니다. 여러 편은 띄어 써서 함께 넣을 수 있습니다." autocomplete="off" spellcheck="false">
+    <select id="mode" aria-label="수집 범위"><option value="">최근</option><option value="older">더 예전</option></select>
+    <input id="count" type="number" min="1" max="500" value="20" aria-label="편수">편
+    <button class="main">수집 시작</button>
+    <button type="button" id="update" title="지금까지 수집한 모든 채널에서 새로 올라온 쇼츠를 찾습니다">새 영상 확인</button>
+  </form>
+</header>
+<div id="error" role="alert" hidden></div>
+<div id="job" hidden>
+  <div class="row"><span id="jobText" role="status"></span><progress id="bar" hidden></progress>
+  <button id="stop">중지</button><button id="hide">닫기</button></div>
+  <details><summary>자세한 기록</summary><pre id="log"></pre></details>
+</div>
+<main>
+  <div id="grid"></div>
+  <aside id="view" aria-label="선택한 그림"></aside>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const TABS = {open: "검수할 것", keep: "남긴 것", drop: "버린 것", all: "전체"};
+const LABEL = {keep: "남김", drop: "버림", open: "검수"};
+let videos = [], pictures = [], tab = null, current = null, undo = [], signature = "", chain = Promise.resolve();
+
+const state = p => p.decision || (p.status === "selected" ? "keep" : "open");
+const inChannel = p => !$("channel").value || p.video.channel === $("channel").value;
+// Earlier pictures step aside, but never one that still waits for a decision.
+const past = p => p.seen && state(p) !== "open";
+const inView = p => inChannel(p) && ($("old").checked || !past(p));
+const visible = () => pictures.filter(p => inView(p) && (tab === "all" || state(p) === tab));
+const source = (p, small) => `/picture/${encodeURIComponent(p.video.id)}/${p.file}${small ? "?small=1" : ""}`;
+const title = v => v.title || "제목을 불러오지 못한 영상";
+function make(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+function fail(text) { $("error").textContent = text; $("error").hidden = !text; }
+async function call(path, body) {
+  let reply;
+  try {
+    reply = await fetch(path, body && {method: "POST", keepalive: JSON.stringify(body).length < 60000, headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  } catch {
+    throw new Error("검수 프로그램과 연결이 끊겼습니다. review.bat을 다시 실행한 뒤 새로고침해 주세요.");
+  }
+  const data = await reply.json();
+  if (!reply.ok) throw new Error(data.error || "요청이 실패했습니다.");
+  return data;
+}
+
+async function load() {
+  const data = await call("/api/library");
+  const now = JSON.stringify(data.videos);
+  if (now === signature) return;
+  signature = now;
+  videos = data.videos;
+  const old = current && current.key;
+  pictures = videos.flatMap(video => video.pictures.map(p => Object.assign(p, {video, key: video.id + "/" + p.frame})));
+  undo = undo.map(u => u.hidden ? u : {...u, p: pictures.find(p => p.key === u.p.key)}).filter(u => u.hidden || u.p);
+  const names = [...new Set(videos.map(v => v.channel).filter(Boolean))], chosen = $("channel").value;
+  $("channel").replaceChildren(new Option("모든 채널", ""), ...names.map(n => new Option(n, n)));
+  $("channel").value = names.includes(chosen) ? chosen : "";
+  $("channel").hidden = names.length < 2;
+  if (!tab) tab = pictures.some(p => state(p) === "open") || !pictures.length ? "open" : "keep";
+  current = pictures.find(p => p.key === old) || null;
+  render();
+}
+
+function drawTabs() {
+  const here = pictures.filter(inView), before = pictures.filter(p => inChannel(p) && past(p)).length;
+  $("past").hidden = !pictures.some(p => "seen" in p);  // a program started before this feature cannot store it
+  $("oldLabel").hidden = !before;
+  $("oldText").textContent = `이전 그림 ${before}장도 보기`;
+  $("done").disabled = !here.some(p => !p.seen && state(p) !== "open");
+  $("tabs").replaceChildren(...Object.entries(TABS).map(([id, name]) => {
+    const count = id === "all" ? here.length : here.filter(p => state(p) === id).length;
+    const button = make("button", {textContent: `${name} ${count}`, onclick: () => { tab = id; current = null; render(); $("grid").scrollTop = 0; }});
+    button.setAttribute("aria-current", id === tab);
+    return button;
+  }));
+}
+function mark(p) {
+  if (!p.node) return;
+  p.node.className = "cell " + state(p) + (p === current ? " on" : "");
+  p.node.lastChild.textContent = LABEL[state(p)];
+  p.node.lastChild.hidden = tab !== "all";
+}
+function render() {
+  const top = $("grid").scrollTop, list = visible();
+  if (!list.includes(current)) current = list[0] || null;
+  drawTabs();
+  for (const p of pictures) p.node = null;
+  $("grid").replaceChildren(...videos.map(video => {
+    const mine = list.filter(p => p.video === video);
+    if (!mine.length) return "";
+    const cells = mine.map(p => {
+      p.node = make("button", {onclick: () => select(p)},
+        make("img", {src: source(p, true), loading: "lazy", alt: `${title(video)} ${p.time.toFixed(1)}초`}), make("span"));
+      p.node.tabIndex = -1;
+      mark(p);
+      return p.node;
+    });
+    return make("section", {className: video.wide ? "wide" : ""}, make("h2", {}, title(video), make("span", {className: "sub", textContent: `${mine.length}장`})),
+      make("div", {className: "cells"}, ...cells));
+  }));
+  if (!list.length) $("grid").append(empty());
+  $("grid").scrollTop = top;
+  show();
+}
+function empty() {
+  const box = make("div", {className: "empty"});
+  if (!pictures.length) box.append("아직 모은 그림이 없습니다. 위에 채널이나 영상 주소를 넣고 수집을 시작해 주세요.");
+  else if (!pictures.some(inView)) box.append("새로 받은 그림이 없습니다. 이미 본 그림은 위의 \"이전 그림도 보기\"를 켜면 나옵니다.");
+  else if (tab === "open") box.append(make("p", {textContent: "검수할 그림이 없습니다."}),
+    make("button", {textContent: "남긴 것 훑어보기", onclick: () => { tab = "keep"; render(); }}));
+  else box.append("여기에 해당하는 그림이 없습니다.");
+  return box;
+}
+function select(p) {
+  const old = current;
+  current = p;
+  if (old) mark(old);
+  if (p) { mark(p); if (p.node) p.node.scrollIntoView({block: "nearest"}); }
+  show();
+}
+function show() {
+  const p = current;
+  if (!p) {
+    $("view").replaceChildren(...(undo.length ? [make("div", {className: "row"}, make("button", {onclick: takeBack}, "되돌리기", make("kbd", {textContent: "Z"})))] : []));
+    return;
+  }
+  const now = state(p), list = visible(), place = list.indexOf(p);
+  const button = (id, text, key, action, on) => make("button", {id, className: on ? "now" : "", onclick: action}, text, make("kbd", {textContent: key}));
+  const info = [`${place + 1} / ${list.length}`, p.video.channel, p.status === "review" && p.reason].filter(Boolean).join(" · ") + " · ";
+  const back = button("undo", "되돌리기", "Z", takeBack);
+  back.disabled = !undo.length;
+  $("view").replaceChildren(
+    make("div", {}, make("h3", {textContent: title(p.video)}), make("div", {className: "sub"}, info,
+      make("a", {href: `https://www.youtube.com/watch?v=${encodeURIComponent(p.video.id)}&t=${Math.floor(p.time)}s`, target: "_blank", rel: "noreferrer",
+        textContent: `영상 ${p.time.toFixed(1)}초`}))),
+    make("div", {className: "pic"}, make("img", {src: source(p), alt: "선택한 그림 원본"})),
+    make("div", {className: "row act"}, button("keep", "남기기", "F", () => decide("keep"), now === "keep"),
+      button("drop", "버리기", "D", () => decide("drop"), now === "drop"), back),
+    make("div", {className: "sub", textContent: "방향키로 옮겨 다닙니다."}));
+  if (list[place + 1]) new Image().src = source(list[place + 1]);
+}
+
+function store(p, decision) {
+  p.decision = decision;
+  signature = "";
+  // One after another, so that quick keys reach the file in the order they were pressed.
+  send("/api/decide", {video: p.video.id, frame: p.frame, decision});
+}
+function send(path, body) {
+  chain = chain.then(() => call(path, body))
+    .then(() => fail(""), error => fail("저장하지 못했습니다. " + error.message));
+}
+function setSeen(list, seen) {
+  const byVideo = {};
+  for (const p of list) { p.seen = seen; (byVideo[p.video.id] ||= []).push(p.frame); }
+  signature = "";
+  send("/api/seen", {pictures: byVideo, seen});
+}
+function hideSeen() {
+  const list = pictures.filter(p => inView(p) && !p.seen && state(p) !== "open");
+  if (!list.length) return;
+  undo.push({hidden: list.map(p => p.key), tab});
+  setSeen(list, true);
+  $("old").checked = false;
+  render();
+}
+function decide(decision) {
+  const p = current;
+  if (!p) return;
+  const list = visible(), place = list.indexOf(p);
+  undo.push({p, before: p.decision, tab});
+  store(p, decision);
+  drawTabs();
+  if (tab === "all" || state(p) === tab) mark(p);
+  else {
+    const section = p.node.closest("section");
+    p.node.remove();
+    p.node = null;
+    const left = section.querySelectorAll(".cell").length;
+    if (left) section.querySelector("h2 .sub").textContent = `${left}장`; else section.remove();
+  }
+  const next = list[place + 1] || (p.node ? p : list[place - 1]) || null;
+  if (next) select(next); else render();
+}
+function takeBack() {
+  const last = undo.pop();
+  if (!last) return;
+  tab = last.tab;
+  if (last.hidden) {
+    const keys = new Set(last.hidden);
+    setSeen(pictures.filter(p => keys.has(p.key)), false);
+    return render();
+  }
+  store(last.p, last.before);
+  if (past(last.p)) $("old").checked = true;
+  if (!inChannel(last.p)) $("channel").value = "";
+  current = last.p;
+  render();
+  if (current.node) current.node.scrollIntoView({block: "nearest"});
+}
+function move(key) {
+  const list = visible();
+  if (!current) return;
+  const place = list.indexOf(current);
+  if (key === "ArrowLeft" || key === "ArrowRight") return select(list[place + (key === "ArrowRight" ? 1 : -1)] || current);
+  const at = current.node.getBoundingClientRect(), down = key === "ArrowDown";
+  let best = null;
+  for (const p of list) {
+    const r = p.node.getBoundingClientRect(), dy = down ? r.top - at.top : at.top - r.top;
+    if (dy < 5) continue;
+    const distance = dy * 10 + Math.abs(r.left - at.left);
+    if (!best || distance < best.distance) best = {p, distance};
+  }
+  if (best) select(best.p);
+}
+document.addEventListener("keydown", event => {
+  if (event.target.closest("input,select") || event.altKey || event.metaKey) return;
+  // Physical keys, so that the Korean input mode does not matter.
+  if (event.code === "KeyZ") takeBack();
+  else if (event.ctrlKey) return;
+  else if (event.code === "KeyF") decide("keep");
+  else if (event.code === "KeyD") decide("drop");
+  else if (event.key.startsWith("Arrow")) move(event.key);
+  else return;
+  event.preventDefault();
+});
+$("done").onclick = event => { hideSeen(); event.target.blur(); };
+$("old").onchange = () => { render(); $("old").blur(); };
+$("channel").onchange = () => { current = null; render(); $("channel").blur(); };
+
+// ---- collecting
+let watching = false, seen = "";
+async function watch() {
+  if (watching) return;
+  watching = true;
+  try {
+    for (let first = true; ; first = false) {
+      const job = await call("/api/collect");
+      drawJob(job, first);
+      const progress = job.log.length + "|" + job.log.at(-1);
+      if (progress !== seen) { seen = progress; await chain; await load(); }
+      if (!job.running) break;
+      await new Promise(done => setTimeout(done, 1500));
+    }
+  } catch (error) { fail(error.message); }
+  watching = false;
+}
+function drawJob(job, first) {
+  if (!job.running && !job.log.length && !job.stopped) return;
+  if (first) $("job").hidden = false;
+  const last = job.log.at(-1) || "";
+  const step = job.step;
+  $("jobText").textContent = job.stopped ? "수집을 멈췄습니다. 다시 시작하면 남은 영상부터 이어집니다."
+    : !job.running ? (job.failed ? "수집이 끝까지 되지 않았습니다. " : "") + last
+    : step ? `수집 중 ${step.number}/${step.total}: ${step.title}` : "유튜브에서 영상을 확인하고 있습니다.";
+  $("bar").hidden = !job.running || !step;
+  if (step) { $("bar").max = step.total; $("bar").value = step.number - 1; }
+  $("stop").hidden = !job.running;
+  $("hide").hidden = job.running;
+  $("log").textContent = job.log.join("\n");
+  for (const button of $("collect").querySelectorAll("button")) button.disabled = job.running;
+}
+async function start(body) {
+  try { await call("/api/collect", body); fail(""); $("job").hidden = false; watch(); }
+  catch (error) { fail(error.message); }
+}
+$("collect").onsubmit = event => {
+  event.preventDefault();
+  const url = $("url").value.trim();
+  if (!url) { $("url").focus(); return fail("채널이나 영상 주소를 넣어 주세요."); }
+  start({url, count: +$("count").value, older: !!$("mode").value});
+};
+// How many and how far back only matter for a channel.
+$("url").oninput = () => {
+  const single = /youtu\.be\/|\/(watch|shorts\/|live\/|embed\/)/.test($("url").value);
+  $("mode").disabled = $("count").disabled = single;
+};
+$("update").onclick = () => start({});
+$("stop").onclick = () => call("/api/stop", {}).catch(error => fail(error.message));
+$("hide").onclick = () => { $("job").hidden = true; };
+
+load().then(watch).catch(error => fail(error.message));
+// Titles of videos added by hand arrive a moment after the first start.
+setTimeout(() => { if (videos.some(v => !v.title)) load().catch(() => {}); }, 5000);
+</script>
+</body>
+</html>

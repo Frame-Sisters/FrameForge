@@ -1,0 +1,41 @@
+name: "한국어"
+description: "문제를 알리거나 바라는 것을 적어 주세요."
+labels: ["lang: ko"]
+body:
+  - type: markdown
+    attributes:
+      value: "이 글은 누구나 볼 수 있어요. 올리기 전에 이름, 폴더 같은 개인 정보는 가려 주시고, 성인용 그림은 붙이지 말아 주세요."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "어떤 이야기인가요?"
+      options: ["뭔가 고장났어요", "이런 게 있으면 좋겠어요"]
+    validations:
+      required: true
+  - type: textarea
+    id: tell
+    attributes:
+      label: "무슨 일이 있었는지, 또는 무엇이 있으면 좋을지 적어 주세요"
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: "어느 단계였나요?"
+      placeholder: "설치, 모으기, 다듬기, 1차 고르기, 태깅, 최종 선별, 굽기, 비교하고 승인"
+  - type: textarea
+    id: error
+    attributes:
+      label: "오류 정보 (고장일 때만)"
+      description: "FrameForge에서 왼쪽 아래 \"오류 정보 복사\"를 누르고 여기에 붙여 넣으세요."
+      render: text
+  - type: input
+    id: gpu
+    attributes:
+      label: "그래픽 카드 (고장일 때만)"
+      placeholder: "RTX 4070"
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "화면 캡처 (선택)"
+      description: "그림을 이 칸에 끌어다 놓으세요."

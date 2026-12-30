@@ -1,0 +1,41 @@
+name: "繁體中文"
+description: "回報問題或提出建議。"
+labels: ["lang: zh-Hant"]
+body:
+  - type: markdown
+    attributes:
+      value: "此頁面任何人都能看到。發布前請遮住姓名、資料夾等個人資訊，請不要上傳成人圖片。"
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "這是關於什麼的？"
+      options: ["出了問題", "希望能有"]
+    validations:
+      required: true
+  - type: textarea
+    id: tell
+    attributes:
+      label: "請寫下發生了什麼，或您希望有什麼"
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: "在哪一步？"
+      placeholder: "安裝、收集、修整、初選、打標、最終篩選、訓練、對比與確認"
+  - type: textarea
+    id: error
+    attributes:
+      label: "錯誤資訊（僅出問題時）"
+      description: "在 FrameForge 左下角點擊「複製錯誤資訊」，然後貼到這裡。"
+      render: text
+  - type: input
+    id: gpu
+    attributes:
+      label: "顯示卡（僅出問題時）"
+      placeholder: "RTX 4070"
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "螢幕截圖（選填）"
+      description: "把圖片拖到這個框裡。"

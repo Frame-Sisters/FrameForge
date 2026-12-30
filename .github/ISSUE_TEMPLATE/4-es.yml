@@ -1,0 +1,41 @@
+name: "Español"
+description: "Cuenta un problema o propón algo."
+labels: ["lang: es"]
+body:
+  - type: markdown
+    attributes:
+      value: "Esta página es pública. Oculta nombres, carpetas y cualquier dato privado antes de publicar, y no adjuntes imágenes para adultos."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "¿De qué se trata?"
+      options: ["Algo falla", "Me gustaría que tuviera"]
+    validations:
+      required: true
+  - type: textarea
+    id: tell
+    attributes:
+      label: "¿Qué pasó o qué te gustaría?"
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: "¿En qué paso?"
+      placeholder: "Instalar, Recopilar, Recortar, Primera selección, Etiquetado, Selección final, Entrenamiento, Comparar y aprobar"
+  - type: textarea
+    id: error
+    attributes:
+      label: "Información del error (solo si algo falla)"
+      description: "En FrameForge, pulsa \"Copiar información del error\" abajo a la izquierda y pégala aquí."
+      render: text
+  - type: input
+    id: gpu
+    attributes:
+      label: "Tarjeta gráfica (solo si algo falla)"
+      placeholder: "RTX 4070"
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "Captura de pantalla (opcional)"
+      description: "Arrastra la imagen a este cuadro."

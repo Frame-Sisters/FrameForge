@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame Search</title>
+<link rel="icon" href="/screens/icon.svg">
+<link rel="stylesheet" href="/screens/style.css">
+</head>
+<body>
+<header id="top">
+  <img src="/screens/icon.svg" alt="" width="26" height="26"><b>Frame Search</b><img id="face" src="/screens/searcher-face.png" alt="서치쨩" data-t-alt="서치쨩" width="38" height="38"><span id="when" class="sub"></span><span class="grow"></span>
+  <label class="row sub tongue"><span lang="en">🌐 Language</span><select id="language" aria-label="Language"></select></label>
+  <button id="report" class="plain sub" data-t>오류 정보 복사</button>
+  <button id="read" class="key" data-t>지금 다시 읽기</button>
+</header>
+<main id="screen">
+  <div id="doing" class="note" hidden><img src="/screens/searcher.png" alt=""><div><b data-t>찾는 중이에요</b><span id="said" class="sub"></span><progress></progress></div></div>
+  <div id="controls" class="row">
+    <div class="tabs"><button id="tab-danbooru" aria-pressed="true" data-t>단부루</button><button id="tab-pixiv" aria-pressed="false" data-t>픽시브</button></div>
+    <div id="periods" class="tabs" role="group" aria-label="기간" data-t-aria-label="기간"><button data-period="d1" data-t>1일</button><button data-period="d3" data-t>3일</button><button data-period="w1" data-t>일주일</button><button data-period="m1" data-t>한 달</button><button data-period="all" data-t>전체</button></div>
+    <div id="ratings" class="tabs" role="group" aria-label="그림 등급" data-t-aria-label="그림 등급"><button data-rating="safe" data-t>전체이용가</button><button data-rating="all" data-t>NSFW 포함</button></div>
+    <span class="grow"></span>
+    <label class="row sub"><input type="checkbox" id="self" checked><span data-t>선생·지휘관처럼 '나' 자리인 캐릭터 숨기기</span></label>
+  </div>
+  <p class="sub"><span id="note"></span> <button id="how" class="plain link" aria-expanded="false" hidden data-t>더보기</button></p>
+  <p id="basis" class="note" hidden></p>
+  <div id="list"></div>
+  <details id="x" class="box"><summary data-t>트위터(X) 참고 설정</summary>
+    <p class="sub" style="margin-top:8px" data-t>캐릭터의 '더보기'에 나오는 X 수는 단부루에 올라온 그림 중 출처가 x.com인 것의 수입니다. 트위터에서 실제로 얼마나 말이 나오는지는 아닙니다.</p>
+    <input disabled placeholder="내 X API 키 (아직 켜지지 않은 칸)" data-t-placeholder="내 X API 키 (아직 켜지지 않은 칸)" aria-label="X API 키" data-t-aria-label="X API 키" style="width:min(360px,100%)">
+    <p class="sub" style="margin-top:6px" data-t>X API는 요청마다 돈이 듭니다. 이 판은 호출하지도, 키를 저장하지도 않습니다.</p>
+  </details>
+</main>
+<div id="toast" role="alert" popover="manual"></div>
+<dialog id="trouble" aria-labelledby="whatwrong"></dialog>
+<script type="module" src="/screens/app.js"></script>
+</body>
+</html>
