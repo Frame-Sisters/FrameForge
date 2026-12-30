@@ -40,6 +40,17 @@ Also included: **Frame Search**, a ranking of characters (you can leave it out w
 
 *Compare & approve (example data)*
 
+## Frame Search
+
+A program that ranks the characters people are drawing a lot.
+
+![A Frame Search ranking screen (example data)](program/manual/img/en/shot-fs.webp)
+
+- See the Danbooru or pixiv ranking by period
+- Press **Get from Danbooru** on a character you like and its tag goes straight into FrameForge
+
+You can leave it out when installing. Open it with **Frame Search** in the Start menu.
+
 ## Frame Brush
 
 A set of nodes for writing tags in boxes, stacking LoRAs and drawing pictures inside ComfyUI. If you already use ComfyUI, here it is, try it.

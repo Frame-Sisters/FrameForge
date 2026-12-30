@@ -40,6 +40,17 @@ También incluye: **Frame Search**, una clasificación de personajes (puedes dej
 
 *Comparar y aprobar (datos de ejemplo)*
 
+## Frame Search
+
+Un programa que muestra en un ranking los personajes que más se dibujan.
+
+![Pantalla de ranking de Frame Search (datos de ejemplo)](program/manual/img/es/shot-fs.webp)
+
+- Ver el ranking de Danbooru o de pixiv por periodo
+- Pulsa **Traer de Danbooru** en un personaje que te guste y su etiqueta pasa directamente a FrameForge
+
+Puedes no instalarlo. Ábrelo con **Frame Search** en el menú Inicio.
+
 ## Frame Brush
 
 Un conjunto de nodos para escribir etiquetas en casillas, apilar LoRA y generar imágenes dentro de ComfyUI. Si ya usas ComfyUI, aquí lo tienes: pruébalo.

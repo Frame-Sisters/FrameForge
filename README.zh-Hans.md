@@ -40,6 +40,17 @@
 
 *对比与确认（示例数据）*
 
+## Frame Search
+
+用排名显示最近很多人在画的角色的程序。
+
+![Frame Search 的排名界面（示例画面）](program/manual/img/zh-Hans/shot-fs.webp)
+
+- 按时间段查看 Danbooru 或 pixiv 的排名
+- 在喜欢的角色上点 **从Danbooru收集**，标签会直接填进 FrameForge
+
+安装时可以不选。从开始菜单的 **Frame Search** 打开。
+
 ## Frame Brush
 
 在 ComfyUI 里分栏写标签、叠加 LoRA、出图的一组节点。用 ComfyUI 的朋友，欢迎直接试用。

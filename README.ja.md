@@ -40,6 +40,17 @@
 
 *比較と承認（例の画面）*
 
+## Frame Search
+
+最近よく描かれているキャラクターを順位で見せるプログラムです。
+
+![Frame Search の順位の画面（例の画面）](program/manual/img/ja/shot-fs.webp)
+
+- Danbooru や pixiv の順位を期間ごとに見る
+- 気に入ったキャラクターは **Danbooruから収集** を押すと、FrameForge にタグがそのまま入る
+
+インストール時に外せます。スタートメニューの **Frame Search** から開きます。
+
 ## Frame Brush
 
 ComfyUI の中で、タグを欄に分けて書き、LoRA を重ね、絵を出すノード一式です。ComfyUI を使っている方は気軽に試してみてください。
