@@ -4,7 +4,7 @@
   <a href="https://github.com/Frame-Sisters/FrameForge/releases/latest/download/FrameForge-Setup.exe"><img src=".github/download-ja.png" width="340" alt="FrameForge Windows版をダウンロード"></a>
 </p>
 
-<p align="center"><b>無料です。上のボタンを押すとインストーラーがすぐにダウンロードされます。</b> バージョン 1.0.0 · Windows 10（1809 以降）または 11、64ビット · インストーラーは約 12MB で、残りはインストール中にダウンロードします。</p>
+<p align="center"><b>無料です。上のボタンを押すとインストーラーがすぐにダウンロードされます。</b> バージョン 1.0.1 · Windows 10（1809 以降）または 11、64ビット · インストーラーは約 12MB で、残りはインストール中にダウンロードします。</p>
 
 <p align="center"><sub><a href="https://github.com/Frame-Sisters/FrameForge/issues/new/choose">不具合の報告</a> · FrameForge の左下にある<b>エラー情報をコピー</b>ボタンを押すと、貼り付ける内容がコピーされます。</sub></p>
 

@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import artists
+import net
 import safe
 import train
 from studio import VERSION
@@ -62,11 +63,13 @@ def ask(address, waits=(), told=lambda text: None):
     """The open answer of the site; after a refusal once more after each of `waits`."""
     for wait in (*waits, None):
         try:
-            return urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": f"FrameForge/{VERSION}"}), timeout=30)
+            return net.urlopen(urllib.request.Request(address, headers={"User-Agent": f"FrameForge/{VERSION}"}), timeout=30)
         except urllib.error.HTTPError as problem:
             if problem.code != 429 and problem.code < 500:
                 raise Missing(t("단부루가 요청을 받아 주지 않았습니다 (오류 {0}).", problem.code))
             busy = problem.code == 429
+        except net.Untrusted as problem:   # waiting does not help
+            raise Refused(t(net.MESSAGE, problem.host, problem.reason))
         except (OSError, http.client.HTTPException):
             busy = False
         if wait is None:

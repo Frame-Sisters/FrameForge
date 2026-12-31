@@ -21,6 +21,7 @@ import pixiv
 import recipes
 import review
 import homes
+import net
 import train
 import train_setup
 from studio import booru, checkpoints, comfy, compare, erase, report, tagwords, trash
@@ -543,7 +544,7 @@ def youtube_name(address):
     video = collect.video_of(address)
     if video:
         try:
-            with urllib.request.urlopen(f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={video}", timeout=10) as reply:
+            with net.urlopen(f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={video}", timeout=10) as reply:
                 return json.load(reply)["author_name"]
         except (OSError, ValueError, KeyError):
             pass

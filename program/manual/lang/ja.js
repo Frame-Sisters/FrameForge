@@ -2,7 +2,7 @@
 window.MANUAL = window.MANUAL || {};
 window.MANUAL.ja = {
   ui: {
-    title: "Frame Sisters 説明書", sub: "FrameForge 1.0.0 · Frame Search · Frame Brush", toc: "目次", fold: "閉じる", unfold: "開く",
+    title: "Frame Sisters 説明書", sub: "FrameForge 1.0.1 · Frame Search · Frame Brush", toc: "目次", fold: "閉じる", unfold: "開く",
     notes: "脚注", top: "一番上へ", back: "本文へ戻る", shot: "スクリーンショット予定", lang: "言語", sisters: "三姉妹", copy: "コピー", copied: "コピーしました", select: "選択しました。Ctrl+C", src: { m: "実測", c: "コード", o: "公式" },
     search: "Frame Sisters の説明書。インストール、最初の LoRA、7つの手順、Frame Search、Frame Brush、用語集。",
   },
@@ -363,7 +363,7 @@ FrameForge の標準ベースモデルです。モデルと、それで作った
 
 == 上級者向け（読まなくても大丈夫です） | adv
 
-プログラムの中身が気になる方のための章です。使うだけなら知らなくて構いません。数字には出どころを示しています。{m} 実際に測った値、{c} 1.0.0 のプログラムに書かれている値、{o} 作った側が公開している内容です。速度は RTX 5080 16GB 1台でのみ測り、他のグラフィックカードの速度は載せていません。
+プログラムの中身が気になる方のための章です。使うだけなら知らなくて構いません。数字には出どころを示しています。{m} 実際に測った値、{c} 1.0.1 のプログラムに書かれている値、{o} 作った側が公開している内容です。速度は RTX 5080 16GB 1台でのみ測り、他のグラフィックカードの速度は載せていません。
 
 === おすすめの値の決まり方 | adv-steps
 

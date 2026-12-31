@@ -4,7 +4,7 @@
 window.MANUAL = window.MANUAL || {};
 window.MANUAL.ko = {
   ui: {
-    title: "프레임 시스터즈 설명서", sub: "FrameForge 1.0.0 · Frame Search · Frame Brush", toc: "목차", fold: "접기", unfold: "펼치기",
+    title: "프레임 시스터즈 설명서", sub: "FrameForge 1.0.1 · Frame Search · Frame Brush", toc: "목차", fold: "접기", unfold: "펼치기",
     notes: "각주", top: "맨 위로", back: "본문으로", shot: "스크린샷 자리", lang: "언어", sisters: "세 자매", copy: "복사", copied: "복사했어요", select: "선택했어요. Ctrl+C", src: { m: "측정", c: "코드", o: "공식" },
     search: "프레임 시스터즈의 한국어 설명서. 설치, 첫 LoRA 굽기, 7단계, Frame Search, Frame Brush, 용어집.",
   },
@@ -366,7 +366,7 @@ FrameForge의 기본 베이스 모델입니다. 모델과 그것으로 만든 Lo
 
 == 숙련자용 (안 읽어도 됩니다) | adv
 
-프로그램 속이 궁금한 분을 위한 장입니다. 쓰는 데는 몰라도 됩니다. 숫자마다 어디서 온 것인지 표시했습니다. {m} 직접 재 본 값, {c} 1.0.0 프로그램에 적혀 있는 값, {o} 만든 곳이 공개한 내용입니다. 속도는 RTX 5080 16GB 한 대에서만 쟀고, 다른 그래픽카드의 속도는 적지 않았습니다.
+프로그램 속이 궁금한 분을 위한 장입니다. 쓰는 데는 몰라도 됩니다. 숫자마다 어디서 온 것인지 표시했습니다. {m} 직접 재 본 값, {c} 1.0.1 프로그램에 적혀 있는 값, {o} 만든 곳이 공개한 내용입니다. 속도는 RTX 5080 16GB 한 대에서만 쟀고, 다른 그래픽카드의 속도는 적지 않았습니다.
 
 === 추천값은 어떻게 정해지나 | adv-steps
 

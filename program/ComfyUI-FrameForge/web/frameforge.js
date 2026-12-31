@@ -3,6 +3,7 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 import { t, shown } from "./i18n.js";
+import { complete } from "./complete.js";
 
 const PROMPT = "FrameForgePrompt", LORA = "FrameForgeLora", DRAW = "FrameForgeDraw", XY = "FrameForgeXY";
 const TIERS = [t("보통"), t("크게"), t("더 크게"), t("최대")];  // the largest stays near the 1536 x 1536 pixels of the Anima model card
@@ -426,7 +427,8 @@ function sectionBox(ff, side, item) {
       oninput: () => { item.text = text.value; ff.save(false); fitSections(ff); },
     });
     text.dataset.captureWheel = "true";
-    // Another extension owns the tag suggestions; it takes text boxes through this hook, or from this list if it loads later.
+    complete(text);  // our own tag suggestions, when the extension below is not installed
+    // With EasyUse Anima installed it owns the tag suggestions; it takes text boxes through this hook, or from this list if it loads later.
     const ask = { input: text, options: {
       node: null, widget: { name: `${side}_prompt`, value: item.text }, onCommit: () => text.oninput() } };
     requestAnimationFrame(() => {

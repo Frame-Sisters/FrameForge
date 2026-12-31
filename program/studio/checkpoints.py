@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 import homes
+import net
 import safe
 import train_setup
 from studio.words import t
@@ -298,7 +299,7 @@ def check(path):
 def ask_civitai(digest):
     """{"name", "version", "base"} of the model with this hash, {} if there is none, None if there was no answer."""
     try:
-        with urllib.request.urlopen(urllib.request.Request(CIVITAI + digest, headers={"User-Agent": "Mozilla/5.0"}), timeout=10) as reply:
+        with net.urlopen(urllib.request.Request(CIVITAI + digest, headers={"User-Agent": "Mozilla/5.0"}), timeout=10) as reply:
             about = json.load(reply)
         kind = str(about.get("baseModel") or "").lower()
         return {"name": str((about.get("model") or {}).get("name") or ""), "version": str(about.get("name") or ""),

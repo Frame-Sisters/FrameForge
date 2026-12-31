@@ -107,5 +107,6 @@
  "기간": "Periodo",
  "그림 등급": "Clasificación de imágenes",
  "내 X API 키 (아직 켜지지 않은 칸)": "Mi clave de la API de X (aún no activada)",
- "X API 키": "Clave de la API de X"
+ "X API 키": "Clave de la API de X",
+ "{0}의 보안 연결(인증서)을 확인하지 못해 받지 않았습니다. PC의 날짜와 시간이 맞는지 확인하고, Windows 업데이트를 한 뒤 다시 해 주세요. 백신이나 회사 보안 프로그램이 인터넷 연결을 검사하고 있으면 그 기능이 원인일 수 있습니다. ({1})": "No se pudo verificar la conexión segura (certificado) de {0}, así que no se descargó nada. Comprueba que la fecha y la hora del PC sean correctas, ejecuta Windows Update e inténtalo de nuevo. Si un antivirus o un programa de seguridad de la empresa inspecciona tu conexión a internet, esa función puede ser la causa. ({1})"
 }

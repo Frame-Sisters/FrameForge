@@ -2,7 +2,7 @@
 window.MANUAL = window.MANUAL || {};
 window.MANUAL.es = {
   ui: {
-    title: "Manual de Frame Sisters", sub: "FrameForge 1.0.0 · Frame Search · Frame Brush", toc: "Índice", fold: "Plegar", unfold: "Desplegar",
+    title: "Manual de Frame Sisters", sub: "FrameForge 1.0.1 · Frame Search · Frame Brush", toc: "Índice", fold: "Plegar", unfold: "Desplegar",
     notes: "Notas", top: "Arriba", back: "Volver al texto", shot: "Captura pendiente", lang: "Idioma", sisters: "Las tres hermanas", copy: "Copiar", copied: "Copiado", select: "Seleccionado. Ctrl+C", src: { m: "medido", c: "código", o: "oficial" },
     search: "Manual de Frame Sisters: instalación, tu primer LoRA, los siete pasos, Frame Search, Frame Brush y glosario.",
   },
@@ -363,7 +363,7 @@ Un sitio de imágenes con etiquetas bien organizadas.
 
 == Para expertos (puedes saltarlo) | adv
 
-Capítulo para quien tenga curiosidad por las tripas del programa. No hace falta para usarlo. Cada número indica de dónde sale: {m} medido por nosotros, {c} escrito en el programa 1.0.0, {o} publicado por sus creadores. Las velocidades se midieron solo en una RTX 5080 16GB; no se dan las de otras tarjetas.
+Capítulo para quien tenga curiosidad por las tripas del programa. No hace falta para usarlo. Cada número indica de dónde sale: {m} medido por nosotros, {c} escrito en el programa 1.0.1, {o} publicado por sus creadores. Las velocidades se midieron solo en una RTX 5080 16GB; no se dan las de otras tarjetas.
 
 === Cómo se fijan los valores recomendados | adv-steps
 

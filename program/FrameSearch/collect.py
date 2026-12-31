@@ -14,6 +14,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
+import net
 import words
 from words import t
 
@@ -69,7 +70,7 @@ def fetch(address, gap=1.0, data=None):
             headers.update({"Content-Type": "application/json", "X-HTTP-Method-Override": "GET"})
         try:
             body = None if data is None else json.dumps(data).encode()
-            with urllib.request.urlopen(urllib.request.Request(address, body, headers, method="POST" if body else "GET"), timeout=30) as reply:
+            with net.urlopen(urllib.request.Request(address, body, headers, method="POST" if body else "GET"), timeout=30) as reply:
                 return json.load(reply)
         except urllib.error.HTTPError as problem:
             if problem.code not in (429, 500, 502, 503) or attempt == 3:
@@ -203,7 +204,7 @@ def picture(address):
         raise ValueError("not a thumbnail")
     file = DATA / "thumbs" / name
     if not file.is_file():
-        with urllib.request.urlopen(urllib.request.Request(address, headers=headers), timeout=30) as reply:
+        with net.urlopen(urllib.request.Request(address, headers=headers), timeout=30) as reply:
             body = reply.read(3_000_000)
         file.parent.mkdir(parents=True, exist_ok=True)
         part = file.with_name(f"{file.name}.{threading.get_ident()}.part")

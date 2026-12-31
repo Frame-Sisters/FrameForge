@@ -2,7 +2,7 @@
 ;     ISCC.exe out\FrameForge-public\installer\FrameForge.iss
 ; Only the program's own files are inside. Python, packages and models are downloaded while installing.
 #define App "FrameForge"
-#define Version "1.0.0"
+#define Version "1.0.1"
 #if FileExists(AddBackslash(SourcePath) + "..\NOT-CLEAN.txt")
   #error build_public.py found private things in this copy
 #endif

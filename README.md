@@ -4,7 +4,7 @@
   <a href="https://github.com/Frame-Sisters/FrameForge/releases/latest/download/FrameForge-Setup.exe"><img src=".github/download-en.png" width="340" alt="Download FrameForge for Windows"></a>
 </p>
 
-<p align="center"><b>Free. Click the button above and the installer downloads right away.</b> Version 1.0.0 · Windows 10 (1809 or later) or 11, 64-bit · the installer is about 12 MB and downloads the rest while installing.</p>
+<p align="center"><b>Free. Click the button above and the installer downloads right away.</b> Version 1.0.1 · Windows 10 (1809 or later) or 11, 64-bit · the installer is about 12 MB and downloads the rest while installing.</p>
 
 <p align="center"><sub><a href="https://github.com/Frame-Sisters/FrameForge/issues/new/choose">Report a problem</a> · In FrameForge, the <b>Copy error info</b> button at the bottom left copies what to paste.</sub></p>
 

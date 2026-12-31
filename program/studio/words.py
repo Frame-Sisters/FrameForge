@@ -21,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
 import homes  # noqa: E402
+import net  # noqa: E402
 import safe  # noqa: E402
 
 WORDS, SETTINGS = HERE / "words", homes.DATA / "settings.json"
@@ -51,6 +52,8 @@ OUTSIDE = [
     "그런 폴더가 없습니다.", "첫 시험 그림을 그렸습니다. 계속할지 기다립니다.", "그만두었습니다.",
     "sd-scripts가 알던 것과 달라 이어서 구울 수 없습니다.", "시험 그림을 그릴 GPU 메모리가 모자랍니다. 건너뜁니다.",
     "시험 그림을 그릴 GPU 메모리가 모자랍니다. 작게 다시 그립니다.",
+    # net.py (train_setup.py, studio/booru.py)
+    net.MESSAGE,
     # train_setup.py
     "받은 파일을 확인하는 중", "학습 환경", "학습 도구 sd-scripts", "{0} 받기가 중간에 끊겼습니다.",
     "디스크에 빈 자리가 모자랍니다. {0}GB가 필요합니다.", "{0}이 원본과 다릅니다. 다시 받아 주세요.", "학습 도구 sd-scripts 받는 중",

@@ -64,7 +64,8 @@ def t(text, *values):
 def used():
     """Every text the program passes to t(), read from the code."""
     import ast
-    found = []
+    import net
+    found = [net.MESSAGE]   # run.py shows it when the certificate check fails
     for file in ("collect.py", "run.py"):
         for node in ast.walk(ast.parse((HERE / file).read_text(encoding="utf-8"))):
             if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "t" and node.args:

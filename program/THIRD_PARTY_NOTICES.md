@@ -7,7 +7,7 @@ from the people who make it, under their licences.
 
 - `models/quality/score.py` follows the scorer of ricecake/anime-aesthetic-nafcsd (MIT, Copyright (c) 2026 ricecake), whose
   vision-transformer code comes from openai/CLIP (MIT, Copyright (c) 2021 OpenAI). `fetch.py` puts the full notices beside it.
-- `studio/tags.tsv.gz`: tag names and picture counts read from danbooru.donmai.us (2026-12-26).
+- `studio/tags.tsv.gz` and its copy `ComfyUI-FrameForge/tags.tsv.gz`: tag names and picture counts read from danbooru.donmai.us (2026-12-26).
 - `installer/ChineseSimplified.isl`, `installer/ChineseTraditional.isl`: the setup wizard's own messages in Chinese,
   unmodified from Inno Setup's official repository (github.com/jrsoftware/issrc, tag is-6_7_3, Files/Languages/Unofficial),
   by the translators named at the top of each file.

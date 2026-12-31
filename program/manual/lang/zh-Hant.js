@@ -2,7 +2,7 @@
 window.MANUAL = window.MANUAL || {};
 window.MANUAL["zh-Hant"] = {
   ui: {
-    title: "Frame Sisters 說明書", sub: "FrameForge 1.0.0 · Frame Search · Frame Brush", toc: "目錄", fold: "收合", unfold: "展開",
+    title: "Frame Sisters 說明書", sub: "FrameForge 1.0.1 · Frame Search · Frame Brush", toc: "目錄", fold: "收合", unfold: "展開",
     notes: "註腳", top: "回到頂端", back: "回到內文", shot: "待補截圖", lang: "語言", sisters: "三姊妹", copy: "複製", copied: "已複製", select: "已選取。Ctrl+C", src: { m: "實測", c: "程式碼", o: "官方" },
     search: "Frame Sisters 說明書：安裝、第一個 LoRA、七個步驟、Frame Search、Frame Brush 與名詞表。",
   },
@@ -363,7 +363,7 @@ FrameForge 的預設基礎模型。模型以及用它做的 LoRA 僅限非商業
 
 == 進階內容（可以不看） | adv
 
-這一章寫給好奇程式內部的人。只是使用的話不需要知道。每個數字都標明來源：{m} 自行實測的值，{c} 寫在 1.0.0 程式裡的值，{o} 製作方公開的內容。速度只在一張 RTX 5080 16GB 上測過，其他顯示卡的速度沒有列出。
+這一章寫給好奇程式內部的人。只是使用的話不需要知道。每個數字都標明來源：{m} 自行實測的值，{c} 寫在 1.0.1 程式裡的值，{o} 製作方公開的內容。速度只在一張 RTX 5080 16GB 上測過，其他顯示卡的速度沒有列出。
 
 === 建議值是怎麼定的 | adv-steps
 

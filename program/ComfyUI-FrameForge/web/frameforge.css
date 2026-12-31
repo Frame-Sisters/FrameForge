@@ -161,3 +161,7 @@
 .ff .ff-cover-panel .ff-grow4k { margin: 2px 0 0; min-height: 34px; font-weight: 600; flex: none; }
 .ff-cover-missing { flex-direction: column; text-align: left; overflow-wrap: anywhere; user-select: text; } .ff-cover-missing[hidden] { display: none !important; } .ff-picture .ff-cover-missing { display: block; }
 .ff-cover-missing a { color: var(--go); }
+.ff-tags { padding: 0; gap: 0; overflow-y: auto; max-height: 300px; min-width: 260px; max-width: min(480px, 96vw); border-color: var(--key); }
+.ff-menu.ff-tags button { display: flex; flex: none; align-items: center; gap: 12px; border: 0; border-radius: 0; background: none; text-align: left; padding: 6px 12px; min-height: 32px; }
+.ff-menu.ff-tags button[aria-selected=true], .ff-menu.ff-tags button:hover { background: var(--field); }
+.ff-tags span { flex: 1; overflow: hidden; text-overflow: ellipsis; } .ff-tags small { color: var(--dim); } .ff-tags .ff-character { color: var(--warn); } .ff-tags .ff-copyright { color: var(--go); }

@@ -16,4 +16,4 @@ screens/     the page shown in the window
 The programs beside this folder (collect.py, crop.py, tag.py, train.py ...) do the work and still run on their own.
 """
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"

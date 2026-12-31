@@ -56,6 +56,7 @@ CHILD_LINES = [
     (r"학습 환경 설치 중 \(약 4GB를 받습니다\)", "training_env"),
     (r"(.+) 받는 중", "downloading"),
     (r"(.+) 받기가 중간에 끊겼습니다\.", "broken"),
+    (r"(.+)의 보안 연결\(인증서\)을 확인하지 못해 받지 않았습니다\..*\((.+)\)", "untrusted"),   # net.py
     (r"굽기 준비가 끝났습니다\.", "ready"),
     (r"checksum differs: (.+)", "checksum"),
     (r"done: (.+)", "scorer_done"),

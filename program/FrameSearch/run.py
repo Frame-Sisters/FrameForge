@@ -26,6 +26,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import collect
+import net
 import words
 from words import t
 
@@ -58,19 +59,23 @@ class Work:
     def __init__(self):
         self.lock = threading.Lock()
         self.busy, self.said, self.failed, self.problem, self.done = False, "", "", "", 0
+        self.values = ()   # what goes into {0}, {1} of `failed`
         self.period, self.rating = "w1", "all"
 
     def start(self, period, rating):
         with self.lock:
             if self.busy:
                 return
-            self.busy, self.failed, self.problem, self.said = True, "", "", t("시작하는 중입니다")
+            self.busy, self.failed, self.values, self.problem, self.said = True, "", (), "", t("시작하는 중입니다")
             self.period, self.rating = period, rating
         threading.Thread(target=self.run, daemon=True).start()
 
     def run(self):
         try:
             collect.collect(self.period, self.rating, lambda text: setattr(self, "said", text))
+        except net.Untrusted as problem:   # the certificate check: trying again later does not help
+            self.failed, self.values = net.MESSAGE, (problem.host, problem.reason)
+            self.problem = "".join(traceback.format_exception(problem))
         except Exception as problem:
             self.failed = "인터넷에서 읽지 못했습니다. 잠시 뒤에 다시 눌러 주세요. 전에 읽은 기록은 그대로 있습니다." if isinstance(problem, OSError) else "읽다가 문제가 생겼습니다. 전에 읽은 기록은 그대로 있습니다."
             self.problem = "".join(traceback.format_exception(problem))
@@ -79,7 +84,7 @@ class Work:
             self.busy = False
 
     def state(self):
-        return {"app": "framesearch", "busy": self.busy, "said": self.said, "period": self.period, "rating": self.rating, "failed": t(self.failed) if self.failed else "", "problem": masked(self.problem), "done": self.done}
+        return {"app": "framesearch", "busy": self.busy, "said": self.said, "period": self.period, "rating": self.rating, "failed": t(self.failed, *self.values) if self.failed else "", "problem": masked(self.problem), "done": self.done}
 
 
 work = Work()

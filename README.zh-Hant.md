@@ -4,7 +4,7 @@
   <a href="https://github.com/Frame-Sisters/FrameForge/releases/latest/download/FrameForge-Setup.exe"><img src=".github/download-zh-Hant.png" width="340" alt="下載 FrameForge Windows 版"></a>
 </p>
 
-<p align="center"><b>免費。按上面的按鈕即可直接下載安裝程式。</b> 版本 1.0.0 · Windows 10（1809 以上）或 11，64 位元 · 安裝程式約 12MB，其餘內容在安裝過程中下載。</p>
+<p align="center"><b>免費。按上面的按鈕即可直接下載安裝程式。</b> 版本 1.0.1 · Windows 10（1809 以上）或 11，64 位元 · 安裝程式約 12MB，其餘內容在安裝過程中下載。</p>
 
 <p align="center"><sub><a href="https://github.com/Frame-Sisters/FrameForge/issues/new/choose">回報問題</a> · 按 FrameForge 左下角的<b>複製錯誤資訊</b>按鈕，即可複製需要貼上的內容。</sub></p>
 

@@ -24,6 +24,7 @@ import zipfile
 from pathlib import Path
 
 import homes
+import net
 import safe
 
 HERE = Path(__file__).resolve().parent
@@ -129,11 +130,11 @@ def download(address, target):
     partial = target.with_name(target.name + ".part")
     have = partial.stat().st_size if partial.exists() else 0
     try:
-        reply = urllib.request.urlopen(urllib.request.Request(address, headers={"Range": f"bytes={have}-"} if have else {}))
+        reply = net.urlopen(urllib.request.Request(address, headers={"Range": f"bytes={have}-"} if have else {}))
     except urllib.error.HTTPError as problem:
         if problem.code != 416:   # 416: everything is there already
             raise
-        reply, have = urllib.request.urlopen(address), 0
+        reply, have = net.urlopen(address), 0
     with reply, open(partial, "ab" if have and reply.status == 206 else "wb") as file:
         done = file.tell()
         total, shown = int(reply.headers.get("Content-Length") or 0) + done, -1
@@ -174,7 +175,7 @@ def install():
     TRAINER.mkdir(exist_ok=True)
     if not (SCRIPTS / "anima_train_network.py").exists():
         print("학습 도구 sd-scripts 받는 중", flush=True)
-        with urllib.request.urlopen(f"https://codeload.github.com/kohya-ss/sd-scripts/zip/{COMMIT}") as reply:
+        with net.urlopen(f"https://codeload.github.com/kohya-ss/sd-scripts/zip/{COMMIT}") as reply:
             zipfile.ZipFile(io.BytesIO(reply.read())).extractall(TRAINER)
         if SCRIPTS.exists():
             shutil.rmtree(SCRIPTS)

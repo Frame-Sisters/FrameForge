@@ -17,6 +17,7 @@ import nodes
 from comfy_execution.graph_utils import GraphBuilder
 from server import PromptServer
 
+from . import tagwords
 from .words import now, t, use
 
 CATEGORY = "Frame Brush"
@@ -723,6 +724,12 @@ def alike(blueprint):
 async def language(request):
     """The page says what ComfyUI is set to and is told which of the six to show; the nodes' messages follow it."""
     return web.json_response({"language": use(request.query.get("ui"))})
+
+
+@PromptServer.instance.routes.get("/frameforge/tags")
+async def tags(request):
+    """Suggestions for the tag being typed in a prompt box (web/complete.js)."""
+    return web.json_response(await asyncio.to_thread(tagwords.search, request.query.get("text", "")))
 
 
 @PromptServer.instance.routes.get("/frameforge/blueprints")

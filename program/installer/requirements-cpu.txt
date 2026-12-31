@@ -7,3 +7,4 @@ pillow==13.0.0
 huggingface_hub==2.8.0
 pywebview==6.2.1
 yt-dlp[default,deno]
+certifi   # the list of trusted certificates for the program's own downloads (net.py); unpinned: an old list is worse than a new one

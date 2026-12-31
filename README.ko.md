@@ -4,7 +4,7 @@
   <a href="https://github.com/Frame-Sisters/FrameForge/releases/latest/download/FrameForge-Setup.exe"><img src=".github/download-ko.png" width="340" alt="FrameForge 윈도우용 다운로드"></a>
 </p>
 
-<p align="center"><b>무료입니다. 위 버튼을 누르면 설치 파일이 바로 내려받아집니다.</b> 버전 1.0.0 · Windows 10(1809 이상) 또는 11, 64비트 · 설치 파일은 약 12MB이고 나머지는 설치하면서 받습니다.</p>
+<p align="center"><b>무료입니다. 위 버튼을 누르면 설치 파일이 바로 내려받아집니다.</b> 버전 1.0.1 · Windows 10(1809 이상) 또는 11, 64비트 · 설치 파일은 약 12MB이고 나머지는 설치하면서 받습니다.</p>
 
 <p align="center"><sub><a href="https://github.com/Frame-Sisters/FrameForge/issues/new/choose">문제 신고</a> · FrameForge 왼쪽 아래 <b>오류 정보 복사</b> 버튼을 누르면 붙여 넣을 내용이 복사됩니다.</sub></p>
 
